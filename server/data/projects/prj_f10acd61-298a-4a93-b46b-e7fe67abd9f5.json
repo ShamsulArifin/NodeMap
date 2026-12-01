@@ -1,0 +1,638 @@
+{
+  "id": "prj_f10acd61-298a-4a93-b46b-e7fe67abd9f5",
+  "name": "Biology — Cells",
+  "createdAt": "2026-12-01T10:15:08.571Z",
+  "updatedAt": "2026-12-01T10:26:40.640Z",
+  "sources": [
+    {
+      "id": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+      "name": "cells.md",
+      "type": "md",
+      "storedPath": "1796120117052-faed7cdd-3371-4d52-85ec-8d227353ca0b.md",
+      "size": 194,
+      "uploadedAt": "2026-12-01T10:15:17.055Z",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Cell Biology",
+          "charStart": 0,
+          "id": "b0",
+          "index": 0,
+          "charEnd": 12
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Types of cells",
+          "charStart": 14,
+          "id": "b1",
+          "index": 1,
+          "charEnd": 28
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Prokaryotic cells",
+          "charStart": 30,
+          "id": "b2",
+          "index": 2,
+          "charEnd": 47
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Eukaryotic cells",
+          "charStart": 49,
+          "id": "b3",
+          "index": 3,
+          "charEnd": 65
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Cell functions",
+          "charStart": 67,
+          "id": "b4",
+          "index": 4,
+          "charEnd": 81
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Energy production",
+          "charStart": 83,
+          "id": "b5",
+          "index": 5,
+          "charEnd": 100
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Transport across membrane",
+          "charStart": 102,
+          "id": "b6",
+          "index": 6,
+          "charEnd": 127
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Organelles",
+          "charStart": 129,
+          "id": "b7",
+          "index": 7,
+          "charEnd": 139
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Nucleus",
+          "charStart": 141,
+          "id": "b8",
+          "index": 8,
+          "charEnd": 148
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Mitochondria",
+          "charStart": 150,
+          "id": "b9",
+          "index": 9,
+          "charEnd": 162
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Ribosomes",
+          "charStart": 164,
+          "id": "b10",
+          "index": 10,
+          "charEnd": 173
+        }
+      ],
+      "fullText": "Cell Biology\n\nTypes of cells\n\nProkaryotic cells\n\nEukaryotic cells\n\nCell functions\n\nEnergy production\n\nTransport across membrane\n\nOrganelles\n\nNucleus\n\nMitochondria\n\nRibosomes",
+      "pages": null,
+      "tree": {
+        "id": "n0",
+        "label": "cells.md",
+        "kind": "root",
+        "children": [
+          {
+            "id": "n1",
+            "label": "Cell Biology",
+            "kind": "heading",
+            "level": 1,
+            "children": [
+              {
+                "id": "n2",
+                "label": "Types of cells",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n3",
+                    "label": "Prokaryotic cells",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 2,
+                      "page": null,
+                      "excerpt": "Prokaryotic cells",
+                      "quote": "Prokaryotic cells",
+                      "charStart": 30,
+                      "charEnd": 47
+                    }
+                  },
+                  {
+                    "id": "n4",
+                    "label": "Eukaryotic cells",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 3,
+                      "page": null,
+                      "excerpt": "Eukaryotic cells",
+                      "quote": "Eukaryotic cells",
+                      "charStart": 49,
+                      "charEnd": 65
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                  "blockIndex": 1,
+                  "page": null,
+                  "excerpt": "Types of cells",
+                  "quote": "Types of cells",
+                  "charStart": 14,
+                  "charEnd": 28
+                }
+              },
+              {
+                "id": "n5",
+                "label": "Cell functions",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n6",
+                    "label": "Energy production",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 5,
+                      "page": null,
+                      "excerpt": "Energy production",
+                      "quote": "Energy production",
+                      "charStart": 83,
+                      "charEnd": 100
+                    }
+                  },
+                  {
+                    "id": "n7",
+                    "label": "Transport across membrane",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 6,
+                      "page": null,
+                      "excerpt": "Transport across membrane",
+                      "quote": "Transport across membrane",
+                      "charStart": 102,
+                      "charEnd": 127
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                  "blockIndex": 4,
+                  "page": null,
+                  "excerpt": "Cell functions",
+                  "quote": "Cell functions",
+                  "charStart": 67,
+                  "charEnd": 81
+                }
+              },
+              {
+                "id": "n8",
+                "label": "Organelles",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n9",
+                    "label": "Nucleus",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 8,
+                      "page": null,
+                      "excerpt": "Nucleus",
+                      "quote": "Nucleus",
+                      "charStart": 141,
+                      "charEnd": 148
+                    }
+                  },
+                  {
+                    "id": "n10",
+                    "label": "Mitochondria",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 9,
+                      "page": null,
+                      "excerpt": "Mitochondria",
+                      "quote": "Mitochondria",
+                      "charStart": 150,
+                      "charEnd": 162
+                    }
+                  },
+                  {
+                    "id": "n11",
+                    "label": "Ribosomes",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 10,
+                      "page": null,
+                      "excerpt": "Ribosomes",
+                      "quote": "Ribosomes",
+                      "charStart": 164,
+                      "charEnd": 173
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                  "blockIndex": 7,
+                  "page": null,
+                  "excerpt": "Organelles",
+                  "quote": "Organelles",
+                  "charStart": 129,
+                  "charEnd": 139
+                }
+              }
+            ],
+            "source": {
+              "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+              "blockIndex": 0,
+              "page": null,
+              "excerpt": "Cell Biology",
+              "quote": "Cell Biology",
+              "charStart": 0,
+              "charEnd": 12
+            }
+          }
+        ],
+        "source": {
+          "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+          "blockIndex": 0,
+          "page": null,
+          "excerpt": "Cell Biology",
+          "quote": "Cell Biology",
+          "charStart": 0,
+          "charEnd": 12
+        }
+      }
+    }
+  ],
+  "activeSourceIds": [
+    "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967"
+  ],
+  "root": {
+    "id": "root-prj_f10acd61-298a-4a93-b46b-e7fe67abd9f5",
+    "label": "Biology — Cells",
+    "kind": "root",
+    "source": null,
+    "note": "",
+    "color": 0,
+    "x": 0,
+    "y": 343.75,
+    "width": 230,
+    "height": 108,
+    "children": [
+      {
+        "id": "n1",
+        "label": "cells.md",
+        "kind": "document",
+        "source": {
+          "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+          "blockIndex": 0,
+          "page": null,
+          "excerpt": "Cell Biology",
+          "quote": "Cell Biology",
+          "charStart": 0,
+          "charEnd": 12
+        },
+        "note": "",
+        "color": 0,
+        "x": 300,
+        "y": 343.75,
+        "width": 230,
+        "height": 108,
+        "children": [
+          {
+            "id": "n2",
+            "label": "Cell Biology",
+            "kind": "heading",
+            "source": {
+              "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+              "blockIndex": 0,
+              "page": null,
+              "excerpt": "Cell Biology",
+              "quote": "Cell Biology",
+              "charStart": 0,
+              "charEnd": 12
+            },
+            "note": "",
+            "color": 0,
+            "x": 600,
+            "y": 343.75,
+            "width": 230,
+            "height": 108,
+            "children": [
+              {
+                "id": "n3",
+                "label": "Types of cells",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                  "blockIndex": 1,
+                  "page": null,
+                  "excerpt": "Types of cells",
+                  "quote": "Types of cells",
+                  "charStart": 14,
+                  "charEnd": 28
+                },
+                "note": "",
+                "color": 0,
+                "x": 900,
+                "y": 62.5,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n4",
+                    "label": "Prokaryotic cells",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 2,
+                      "page": null,
+                      "excerpt": "Prokaryotic cells",
+                      "quote": "Prokaryotic cells",
+                      "charStart": 30,
+                      "charEnd": 47
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 0,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n5",
+                    "label": "Eukaryotic cells",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 3,
+                      "page": null,
+                      "excerpt": "Eukaryotic cells",
+                      "quote": "Eukaryotic cells",
+                      "charStart": 49,
+                      "charEnd": 65
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 125,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "n6",
+                "label": "Cell functions",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                  "blockIndex": 4,
+                  "page": null,
+                  "excerpt": "Cell functions",
+                  "quote": "Cell functions",
+                  "charStart": 67,
+                  "charEnd": 81
+                },
+                "note": "",
+                "color": 0,
+                "x": 900,
+                "y": 312.5,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n7",
+                    "label": "Energy production",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 5,
+                      "page": null,
+                      "excerpt": "Energy production",
+                      "quote": "Energy production",
+                      "charStart": 83,
+                      "charEnd": 100
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 250,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n8",
+                    "label": "Transport across membrane",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 6,
+                      "page": null,
+                      "excerpt": "Transport across membrane",
+                      "quote": "Transport across membrane",
+                      "charStart": 102,
+                      "charEnd": 127
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 375,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "n9",
+                "label": "Organelles",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                  "blockIndex": 7,
+                  "page": null,
+                  "excerpt": "Organelles",
+                  "quote": "Organelles",
+                  "charStart": 129,
+                  "charEnd": 139
+                },
+                "note": "",
+                "color": 0,
+                "x": 900,
+                "y": 625,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n10",
+                    "label": "Nucleus",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 8,
+                      "page": null,
+                      "excerpt": "Nucleus",
+                      "quote": "Nucleus",
+                      "charStart": 141,
+                      "charEnd": 148
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 500,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n11",
+                    "label": "Mitochondria",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 9,
+                      "page": null,
+                      "excerpt": "Mitochondria",
+                      "quote": "Mitochondria",
+                      "charStart": 150,
+                      "charEnd": 162
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 625,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n12",
+                    "label": "Ribosomes",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+                      "blockIndex": 10,
+                      "page": null,
+                      "excerpt": "Ribosomes",
+                      "quote": "Ribosomes",
+                      "charStart": 164,
+                      "charEnd": 173
+                    },
+                    "note": "",
+                    "color": 0,
+                    "x": 1200,
+                    "y": 750,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "e-root-prj_f10acd61-298a-4a93-b46b-e7fe67abd9f5-n1",
+      "from": "root-prj_f10acd61-298a-4a93-b46b-e7fe67abd9f5",
+      "to": "n1"
+    },
+    {
+      "id": "e-n1-n2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e-n2-n3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e-n3-n4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e-n3-n5",
+      "from": "n3",
+      "to": "n5"
+    },
+    {
+      "id": "e-n2-n9",
+      "from": "n2",
+      "to": "n9"
+    },
+    {
+      "id": "e-n9-n10",
+      "from": "n9",
+      "to": "n10"
+    },
+    {
+      "id": "e-n9-n11",
+      "from": "n9",
+      "to": "n11"
+    },
+    {
+      "id": "e-n9-n12",
+      "from": "n9",
+      "to": "n12"
+    }
+  ],
+  "hiddenNodeIds": [],
+  "view": "graph"
+}
