@@ -162,7 +162,7 @@ export default function App() {
       return;
     }
     Promise.all(ids.map((id) => api.getProject(id).catch(() => null))).then((loaded) => {
-      const opened = loaded.filter(Boolean);
+      const opened = loaded.filter(Boolean).map((item) => item.project).filter(Boolean);
       hydratedRef.current = true;
       if (!opened.length) return;
       setProjects(opened);

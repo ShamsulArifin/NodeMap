@@ -61,7 +61,7 @@ function remapTree(node, counter, source) {
     originId: node.id,
     label: node.label || 'Untitled',
     kind: node.kind || 'idea',
-    source: node.source || sourceRef(source, (source.blocks || [])[0]),
+    source: node.source || (source ? sourceRef(source, (source.blocks || [])[0]) : null),
     note: node.note || '',
     tags: node.tags || [],
     color: node.color ?? 0,

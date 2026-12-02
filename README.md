@@ -1,6 +1,6 @@
 # NodeMap — Project-based Mind Map Generator
 
-Create a project, add study documents, choose which files to include, and generate an interactive **canvas** and **graph**. Each project opens in its own tab, keeps its own files and map, and every node links back to the text it came from. Export the result as a real **Obsidian Canvas** with linked Markdown notes.
+Create a project, add study documents, choose which files to include, and generate an interactive **canvas** and **graph**. Each project opens in its own tab. Every node links back to its source, can be hidden or disconnected, and can be explored with related YouTube videos played inside the app.
 
 ## Quick start
 
@@ -10,87 +10,85 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173**, or build with `npm run build && npm start` and open **http://localhost:3001**.
+Open **http://localhost:5173**, or `npm run build && npm start` and open **http://localhost:3001**.
 
 ## Workflow
 
-1. Click **+ New project** (in the tab bar) and give it a name.
-2. In the project home screen click **+ Add documents** — you can select several `.txt`, `.md`, `.doc`, `.docx` or `.pdf` files at once.
-3. Tick the documents you want to include. Unticked files stay in the project but are not used in the map.
-4. Click **Generate map** — a combined map is built with one branch per selected document.
-5. Switch between **Canvas** and **Graph** with the toggle. Each project opens in its own tab; open closed projects again from **Projects** or **All projects**.
+1. **+ New project** in the tab bar → name it.
+2. **+ Add documents** — select several `.txt`, `.md`, `.doc`, `.docx` or `.pdf` files.
+3. Tick the documents to include, then **Generate map**.
+4. Switch between **Canvas** and **Graph**; each project has its own tab, layout and state. Closed projects reopen from **Projects** / **All projects**.
+5. Select a card to inspect it, hide/disconnect it, tag it, or find a related video.
 
 ## Features
 
-### Projects and tabs
-- Every project has its own tab, document list, canvas/graph layout, view choice and hidden nodes.
-- Projects are saved on the server and reopened from the **Projects** dialog. Open tabs are remembered in the browser.
-- A project can be exported/imported as a self-contained `.mindmap` file (import creates a new project).
-
 ### Canvas and Graph
-- **Canvas**: dot-grid infinite canvas with draggable/resizable cards, inline titles and notes, colours, connections (drag the blue dot), pan/zoom, fit, add/delete card and auto-arrange.
-- **Graph**: Obsidian-style dark force-directed graph. Colour by source or card, toggle labels, drag nodes, re-run layout, zoom/fit.
-- Search highlights matching cards in both views.
+- Draggable/resizable cards, inline titles and notes, colours, connections, pan/zoom, fit, add/delete, auto-arrange.
+- Obsidian-style dark force-directed graph with colours by source or card, labels toggle, node dragging and re-run layout.
+- Search highlights cards in both views.
+- **Global graph** combines every open project, highlights concepts shared across projects, and lets you merge projects.
+- Click a global node to jump straight to its project and card.
 
-### Hide and disconnect
-- Select a card → **Hide this node** removes it and all its children from both views. The **Hidden nodes** list in the details panel restores them.
-- **Disconnect links** removes a card's connections without hiding it. Drag a handle to reconnect it.
+### Source reader (8, 9)
+- **Open in source (split view)** opens the original text beside the map instead of a new tab, with the relevant block highlighted.
+- Select any text in the reader and click **+ Add as card** — a new card is created with that quote as its source excerpt and linked to the document branch.
+- PDF sources group blocks by page and offer a link to the original file.
 
-### Source-linked cards and video study
-- Click a card to see its breadcrumb path and source excerpt; **Open in source** highlights the block in a reader (PDFs open at the right page) and **Download file** gets the original.
-- **▶ Find videos for this** searches YouTube for the node's topic and plays results inside the app in a privacy-friendly embed, with **Focus mode** and notes that save back to the card.
-- Search works without configuration via YouTube's public search results; set `YOUTUBE_API_KEY` to use the official Data API v3 instead.
+### Hide, disconnect and backlinks (10, 11)
+- **Hide this node** excludes it and its children from both views; restore from the **Hidden nodes** list.
+- **Disconnect links** removes a card's connections without hiding it.
+- The **Connected nodes** panel lists linked cards, cards from the same source block, and cards with the same concept.
 
-### AI and exports
-- Tick **Enhance structure with AI** when adding documents to use OpenAI for cleaner labels/groupings (requires `OPENAI_API_KEY`; falls back to offline parsing on failure).
-- **Export ▾** offers:
-  - **Obsidian Canvas** (`.canvas`)
-  - **Obsidian bundle** (`.zip` with the canvas plus one Markdown note per card, `[[wikilinks]]`, frontmatter and source excerpts)
-  - **NodeMap file** (`.mindmap`)
+### Tags and filters (12)
+- Add/remove tags on any card.
+- **⛃ Filters** filters by tags, source document and card colour across both views. Save and reuse named filters per project.
 
-## Configuration
+### History and shortcuts (13, 14)
+- Structural edits are undoable with **↶ / ↷** or `Ctrl+Z` / `Ctrl+Shift+Z`; `Ctrl+S` saves.
+- **History** dialog restores earlier versions of a project.
+- **⌘K** / `Ctrl+K` opens a command palette for every major action.
 
-Copy `.env.example` values into your environment before starting the server:
+### Exports (15)
+- **Obsidian Canvas** (`.canvas`) and **Obsidian bundle** (`.zip` with wikilinked Markdown notes).
+- **Map image** (`.png`) and **Map PDF** (`.pdf`) from the current map.
+- **Notes bundle** (`.zip`) with a Markdown outline, Logseq pages and a Notion-ready index.
+- **NodeMap file** (`.mindmap`) to import the project again.
 
-- `OPENAI_API_KEY`, `OPENAI_MODEL` — optional AI structuring
-- `YOUTUBE_API_KEY` — optional official YouTube search
-- `PORT` — server port (default 3001)
+### Video study and AI
+- **▶ Find videos for this** searches YouTube for a node's topic and plays results in-app with **Focus mode**; notes written while watching are saved to the card.
+- Search uses YouTube's public results by default; set `YOUTUBE_API_KEY` for the official API.
+- Optionally enable AI structuring when adding documents (`OPENAI_API_KEY`); falls back to offline parsing on failure.
+
+### Offline (16)
+- Installable PWA with an offline app shell and cached reads. Open projects are restored from the server when online; the current project data is kept in the browser, so previously opened maps remain available offline.
 
 ## Storage
 
-- Uploaded files: `server/data/uploads/`
-- Projects: `server/data/projects/*.json`
-- Legacy saved maps: `server/data/maps/*.mindmap`
-- Browser: open tab ids and active tab in `localStorage`, theme preference in `nodemap.theme`
+- Uploads: `server/data/uploads/` · Projects: `server/data/projects/*.json` · Legacy maps: `server/data/maps/`
+- Browser: `localStorage` keys `nodemap.openProjects`, `nodemap.activeProject`, `nodemap.theme`, `nodemap.history.<projectId>`
 
 ## Project structure
 
 ```
 src/
-  App.jsx                 projects, tabs, state, exports
+  App.jsx                 projects, tabs, editing, shortcuts, exports
   components/
-    ProjectTabs.jsx       per-project tab bar
-    ProjectHome.jsx       add/select documents, generate
-    MindMap.jsx           infinite canvas editor
-    GraphView.jsx         force-directed graph
-    Inspector.jsx         source excerpt, hide/disconnect, hidden list
-    VideoPanel.jsx        YouTube search + embedded player
-    Dialogs.jsx           create-project and projects dialogs
+    ProjectTabs.jsx, ProjectHome.jsx, SourceReader.jsx
+    MindMap.jsx, GraphView.jsx, GlobalGraph.jsx
+    Inspector.jsx, VideoPanel.jsx, FiltersDialog.jsx
+    HistoryDialog.jsx, CommandPalette.jsx, Dialogs.jsx
   lib/
-    mindmap.js            build a combined map from selected sources
-    layout.js             automatic tree layout
-    obsidian.js           .canvas / Markdown bundle generation
-    api.js                API client
+    mindmap.js            combined/global maps, hidden nodes, filters
+    exports.js            PNG/PDF/outline/Logseq/Notion output
+    obsidian.js, layout.js, api.js
 server/
-  index.js                API, projects, source viewer
-  extractors.js           txt/md/docx/doc/pdf parsing
-  mindmap.js              tree building and optional LLM structuring
-  youtube.js              YouTube search (official API or public results)
+  index.js, extractors.js, mindmap.js, youtube.js
+public/
+  manifest.webmanifest, icon.svg, sw.js
 ```
 
 ## Notes / limitations
 
-- Scanned/image-only PDFs need OCR before import.
-- Legacy `.doc` depends on `word-extractor`; re-save as `.docx` if it cannot be read.
-- Keyless YouTube search depends on YouTube's public page markup; use an API key for long-term reliability. Some videos disallow embedding.
-- Offline structuring caps at 600 cards; AI structuring is capped at 220 blocks / 400 nodes per document.
+- Scanned PDFs need OCR. Legacy `.doc` may need re-saving as `.docx`.
+- Keyless YouTube search depends on YouTube's public page markup; some videos disallow embedding.
+- Undo history keeps the most recent 15 versions per project in browser storage.

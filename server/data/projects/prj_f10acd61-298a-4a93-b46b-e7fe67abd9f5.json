@@ -2,7 +2,7 @@
   "id": "prj_f10acd61-298a-4a93-b46b-e7fe67abd9f5",
   "name": "Biology — Cells",
   "createdAt": "2026-12-01T10:15:08.571Z",
-  "updatedAt": "2026-12-01T10:26:40.640Z",
+  "updatedAt": "2026-12-02T05:54:34.149Z",
   "sources": [
     {
       "id": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
@@ -583,6 +583,26 @@
             ]
           }
         ]
+      },
+      {
+        "id": "n_mx5pmwam_zido",
+        "label": "Eukaryotic c",
+        "kind": "paragraph",
+        "children": [],
+        "source": {
+          "sourceId": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
+          "blockIndex": 3,
+          "page": null,
+          "excerpt": "Eukaryotic cells",
+          "quote": "Eukaryotic c"
+        },
+        "note": "",
+        "tags": [],
+        "color": 4,
+        "x": 600,
+        "y": 384,
+        "width": 230,
+        "height": 108
       }
     ]
   },
@@ -631,8 +651,14 @@
       "id": "e-n9-n12",
       "from": "n9",
       "to": "n12"
+    },
+    {
+      "id": "e_n1-n_mx5pmwam_zido",
+      "from": "n1",
+      "to": "n_mx5pmwam_zido"
     }
   ],
   "hiddenNodeIds": [],
-  "view": "graph"
+  "view": "graph",
+  "savedFilters": []
 }
