@@ -19,9 +19,12 @@ const {
 
 const PORT = Number(process.env.PORT || 3001);
 const BASE_DIR = __dirname;
-const UPLOAD_DIR = path.join(BASE_DIR, 'data', 'uploads');
-const MAPS_DIR = path.join(BASE_DIR, 'data', 'maps');
-const PROJECTS_DIR = path.join(BASE_DIR, 'data', 'projects');
+const DATA_ROOT = process.env.NODEMAP_DATA_DIR
+  ? path.resolve(process.env.NODEMAP_DATA_DIR)
+  : path.join(BASE_DIR, 'data');
+const UPLOAD_DIR = path.join(DATA_ROOT, 'uploads');
+const MAPS_DIR = path.join(DATA_ROOT, 'maps');
+const PROJECTS_DIR = path.join(DATA_ROOT, 'projects');
 const DIST_DIR = path.join(BASE_DIR, '..', 'dist');
 
 fsp.mkdir(UPLOAD_DIR, { recursive: true });

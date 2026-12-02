@@ -2,7 +2,7 @@
   "id": "prj_f10acd61-298a-4a93-b46b-e7fe67abd9f5",
   "name": "Biology — Cells",
   "createdAt": "2026-12-01T10:15:08.571Z",
-  "updatedAt": "2026-12-02T05:54:34.149Z",
+  "updatedAt": "2026-12-02T06:37:33.810Z",
   "sources": [
     {
       "id": "src_c8a62c2c-e780-4a79-a80d-bdb0c516a967",
@@ -659,6 +659,6 @@
     }
   ],
   "hiddenNodeIds": [],
-  "view": "graph",
+  "view": "canvas",
   "savedFilters": []
 }

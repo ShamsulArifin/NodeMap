@@ -304,7 +304,7 @@ const MindMap = forwardRef(function MindMap(
           })()}
           <defs>
             <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-              <polygon points="0 0, 9 3.5, 0 7" fill="#94a3b8" />
+              <polygon points="0 0, 9 3.5, 0 7" fill="var(--link)" />
             </marker>
           </defs>
         </svg>

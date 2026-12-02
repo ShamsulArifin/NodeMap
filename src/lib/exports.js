@@ -13,17 +13,17 @@ function escapeXml(value) {
 function palette(theme) {
   if (theme === 'light') {
     return {
-      bg: '#f6f7f9', card: '#ffffff', stroke: '#d8dee7', text: '#1f2937', muted: '#64748b',
-      edge: '#9aa5b5', root: '#4f46e5', project: '#0d9488',
-      levels: ['#4f46e5', '#6366f1', '#0d9488', '#f8fafc'],
-      levelText: ['#ffffff', '#ffffff', '#ffffff', '#334155'],
+      bg: '#ffffff', card: '#ffffff', stroke: '#000000', text: '#000000', muted: '#555555',
+      edge: '#444444', root: '#0047ff', project: '#007a33',
+      levels: ['#0047ff', '#007a33', '#7a5200', '#ffffff'],
+      levelText: ['#ffffff', '#ffffff', '#ffffff', '#000000'],
     };
   }
   return {
-    bg: '#0f1116', card: '#1c2029', stroke: '#3a4150', text: '#e6e9ef', muted: '#9aa3b2',
-    edge: '#6b7280', root: '#6366f1', project: '#0d9488',
-    levels: ['#4f46e5', '#6366f1', '#0d9488', '#1c2029'],
-    levelText: ['#ffffff', '#ffffff', '#ffffff', '#e6e9ef'],
+    bg: '#000000', card: '#080808', stroke: '#707070', text: '#ffffff', muted: '#9a9a9a',
+    edge: '#7a7a7a', root: '#00d9ff', project: '#30d158',
+    levels: ['#00d9ff', '#30d158', '#ffd60a', '#080808'],
+    levelText: ['#000000', '#000000', '#000000', '#ffffff'],
   };
 }
 

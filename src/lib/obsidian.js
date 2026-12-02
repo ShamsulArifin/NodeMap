@@ -5,14 +5,14 @@ import JSZip from 'jszip';
 export const CARD_COLORS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export const COLOR_HEX = {
-  0: '#e5e7eb',
-  1: '#f87171',
-  2: '#fb923c',
-  3: '#fbbf24',
-  4: '#34d399',
-  5: '#22d3ee',
-  6: '#a78bfa',
-  7: '#f472b6',
+  0: '#9aa0a6',
+  1: '#ff453a',
+  2: '#ff9f0a',
+  3: '#ffd60a',
+  4: '#30d158',
+  5: '#00d9ff',
+  6: '#bf5af2',
+  7: '#ff375f',
 };
 
 function safeName(value) {

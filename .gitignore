@@ -1,5 +1,9 @@
 node_modules/
 dist/
+release/
+src-tauri/target/
+src-tauri/app-core/
+src-tauri/binaries/node.exe
 server/data/uploads/
 server/data/maps/
 .env

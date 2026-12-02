@@ -1,0 +1,32 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "NodeMap",
+  "version": "1.0.0",
+  "identifier": "com.nodemap.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "npm run build && node scripts/prepare-tauri-resources.mjs"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": [
+      "app-core/**/*",
+      "binaries/node.exe"
+    ],
+    "publisher": "NodeMap",
+    "copyright": "NodeMap"
+  }
+}

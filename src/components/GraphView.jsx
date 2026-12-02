@@ -3,8 +3,8 @@ import { COLOR_HEX, collectNodes } from '../lib/obsidian';
 import { passesFilter } from '../lib/mindmap';
 
 const PALETTE = [
-  '#facc15', '#4ade80', '#c084fc', '#38bdf8', '#fb7185',
-  '#fbbf24', '#a3e635', '#f472b6', '#e2e8f0', '#2dd4bf',
+  '#00d9ff', '#30d158', '#ffd60a', '#ff9f0a', '#ff375f',
+  '#bf5af2', '#ffffff', '#00ffa3', '#9aa0a6', '#ff453a',
 ];
 
 function clamp(value, min, max) {
@@ -361,7 +361,7 @@ export default function GraphView({ root, edges, sources, hidden, filters, selec
                   onPointerLeave={() => setHoveredId(null)}
                 >
                   {(selected || matched) && (
-                    <circle r={radius + 5} fill="none" stroke={matched ? '#f59e0b' : 'var(--graph-ring)'} strokeWidth="2" />
+                    <circle r={radius + 5} fill="none" stroke={matched ? 'var(--warning)' : 'var(--graph-ring)'} strokeWidth="2" />
                   )}
                   <circle r={radius} fill={nodeColor(node)} stroke="var(--graph-node-stroke)" strokeWidth="1" />
                   {showLabels && transform.k > 0.42 && (

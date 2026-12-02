@@ -2,7 +2,27 @@
 
 Create a project, add study documents, choose which files to include, and generate an interactive **canvas** and **graph**. Each project opens in its own tab. Every node links back to its source, can be hidden or disconnected, and can be explored with related YouTube videos played inside the app.
 
-## Quick start
+## Windows desktop app (Rust / Tauri)
+
+The desktop build uses **Tauri v2** with a native WebView2 window, so it starts quickly and stays small. The Rust binary launches a bundled Node runtime that serves the existing React UI and API locally.
+
+```powershell
+npm install
+
+# Run the desktop app in development
+npm run desktop:dev
+
+# Build the Windows installer
+npm run desktop:build
+```
+
+- `npm run desktop:build` creates `src-tauri/target/release/bundle/nsis/NodeMap_1.0.0_x64-setup.exe`.
+- `npm run prepare:resources` copies the built UI, server and production-only npm packages into `src-tauri/app-core` for bundling.
+- Desktop data (projects, uploads) lives in `%APPDATA%\com.nodemap.desktop\data` and downloads go to your Windows Downloads folder.
+- Requirements: Rust, MSVC build tools and the WebView2 runtime (already present on most Windows 11/10 systems).
+- External links (YouTube, standalone source view) open in your default browser; video playback stays inside the app.
+
+## Quick start (browser)
 
 ```bash
 cd mindmap-generator
@@ -21,6 +41,10 @@ Open **http://localhost:5173**, or `npm run build && npm start` and open **http:
 5. Select a card to inspect it, hide/disconnect it, tag it, or find a related video.
 
 ## Features
+
+### Interface
+- Minimal, high-contrast styling: flat black surfaces, white text and one cyan accent, with no gradients or shadows.
+- Dark and light themes are both high contrast; toggle with the sun/moon button, and the choice is remembered.
 
 ### Canvas and Graph
 - Draggable/resizable cards, inline titles and notes, colours, connections, pan/zoom, fit, add/delete, auto-arrange.
