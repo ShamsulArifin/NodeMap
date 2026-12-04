@@ -88,6 +88,8 @@ export default function App() {
   const enhanceRef = useRef(false);
   const historyRef = useRef({});
   const hydratedRef = useRef(false);
+  const projectsRef = useRef([]);
+  const noteSaveTimerRef = useRef(null);
 
   const [projects, setProjects] = useState([]);
   const [activeId, setActiveId] = useState(null);
@@ -113,6 +115,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   const [toast, setToast] = useState(null);
 
+  projectsRef.current = projects;
   const activeProject = projects.find((project) => project.id === activeId) || null;
   const view = (activeProject && activeProject.view) || 'canvas';
 
@@ -489,15 +492,19 @@ export default function App() {
     if (!selectedNode) return;
     const tags = selectedNode.tags || [];
     if (!tags.includes(tag)) {
-      pushHistory(activeProject);
-      updateNode(selectedNode.id, { tags: [...tags, tag] });
+      commit((project) => ({
+        ...project,
+        root: updateNodeInTree(project.root, selectedNode.id, { tags: [...tags, tag] }),
+      }));
     }
   };
 
   const removeTag = (tag) => {
     if (!selectedNode) return;
-    pushHistory(activeProject);
-    updateNode(selectedNode.id, { tags: (selectedNode.tags || []).filter((item) => item !== tag) });
+    commit((project) => ({
+      ...project,
+      root: updateNodeInTree(project.root, selectedNode.id, { tags: (selectedNode.tags || []).filter((item) => item !== tag) }),
+    }));
   };
 
   const videoNode = useMemo(
@@ -569,6 +576,15 @@ export default function App() {
 
   const updateNode = (id, patch) => {
     updateActive((project) => ({ ...project, root: updateNodeInTree(project.root, id, patch) }));
+  };
+
+  const saveNodeNote = (id, note) => {
+    updateNode(id, { note });
+    clearTimeout(noteSaveTimerRef.current);
+    noteSaveTimerRef.current = setTimeout(() => {
+      const project = projectsRef.current.find((item) => item.id === activeId);
+      if (project) saveActive(project);
+    }, 500);
   };
 
   const addNode = (x, y) => {
@@ -1076,7 +1092,7 @@ export default function App() {
       <input ref={importRef} type="file" accept=".mindmap,.json" hidden onChange={handleImport} />
 
       {videoNode && (
-        <VideoPanel node={videoNode} onClose={() => setVideoNodeId(null)} onSaveNote={(id, note) => updateNode(id, { note })} />
+        <VideoPanel node={videoNode} onClose={() => setVideoNodeId(null)} onSaveNote={saveNodeNote} />
       )}
 
       {toast && <div className={`toast toast-${toast.type}`}>{toast.message}</div>}

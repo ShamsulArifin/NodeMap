@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const COLORS = [
   ['0', 'Default'], ['1', 'Red'], ['2', 'Orange'], ['3', 'Yellow'],
@@ -8,6 +8,10 @@ const COLORS = [
 export default function FiltersDialog({ open, onClose, sources, filters, savedFilters, onApply, onSave, onDeleteSaved }) {
   const [draft, setDraft] = useState(filters || { tags: [], sourceId: '', color: '' });
   const [name, setName] = useState('');
+
+  useEffect(() => {
+    if (open) setDraft(filters || { tags: [], sourceId: '', color: '' });
+  }, [open, filters]);
 
   if (!open) return null;
 
