@@ -64,6 +64,8 @@ Vercel serves only the static React build. It cannot run the Express API, so `/a
 
 Without `VITE_API_URL`, project creation and the demo fall back to a **local-only mode** with a warning, but document parsing, saved projects, source links and video search require the backend. The desktop app includes the backend and needs no separate deployment.
 
+`vercel.json` sets `no-store` on `index.html`, `sw.js` and the manifest, and the service worker is network-first, so a redeploy should not serve stale HTML pointing at removed JS files. If an older cached version still shows a blank page, hard-refresh once (`Ctrl+Shift+R`) or clear the site's cached data.
+
 ## Configuration
 
 Copy values from `.env.example` into your environment before starting the server:

@@ -1,5 +1,5 @@
-/* NodeMap service worker: offline app shell + cached API reads. */
-const CACHE = 'nodemap-v3';
+/* NodeMap service worker: network-first so deployed builds never serve stale HTML. */
+const CACHE = 'nodemap-v4';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -24,16 +24,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const cacheThenFallback = () => caches.match(request).then((cached) => cached || caches.match('/index.html'));
+
   if (url.pathname.startsWith('/api/')) {
-    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    event.respondWith(fetch(request).catch(() => cacheThenFallback()));
     return;
   }
 
+  // Network first: always get the current index.html and asset hashes.
   event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-      const copy = response.clone();
-      caches.open(CACHE).then((cache) => cache.put(request, copy));
+    fetch(request).then((response) => {
+      if (response.ok && response.type === 'basic') {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(request, copy));
+      }
       return response;
-    }).catch(() => caches.match('/index.html'))),
+    }).catch(() => cacheThenFallback()),
   );
 });
