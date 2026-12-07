@@ -1,64 +1,78 @@
+const API_BASE = String(import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+function apiUrl(path) {
+  return `${API_BASE}${path}`;
+}
+
 async function request(url, options = {}) {
-  const response = await fetch(url, options);
+  let response;
+  try {
+    response = await fetch(url, options);
+  } catch (error) {
+    throw new Error(`Could not reach the NodeMap API (${API_BASE || 'same origin'}). Check that the backend is running and VITE_API_URL is set correctly.`);
+  }
   const isJson = (response.headers.get('content-type') || '').includes('application/json');
   const payload = isJson ? await response.json() : await response.text();
   if (!response.ok) {
+    if (response.status === 404 && !API_BASE) {
+      throw new Error('This static deployment has no /api backend. Set VITE_API_URL to a running NodeMap server, or use the desktop app.');
+    }
     throw new Error((payload && payload.error) || `Request failed (${response.status})`);
   }
   return payload;
 }
 
 export const api = {
-  status: () => request('/api/status'),
+  status: () => request(apiUrl('/api/status')),
 
   parse(file, enhance) {
     const form = new FormData();
     form.append('file', file);
     form.append('enhance', enhance ? 'true' : 'false');
-    return request('/api/parse', { method: 'POST', body: form });
+    return request(apiUrl('/api/parse'), { method: 'POST', body: form });
   },
 
-  demo: () => request('/api/demo', { method: 'POST' }),
+  demo: () => request(apiUrl('/api/demo'), { method: 'POST' }),
 
-  listProjects: () => request('/api/projects'),
+  listProjects: () => request(apiUrl('/api/projects')),
 
   createProject: (name) =>
-    request('/api/projects', {
+    request(apiUrl('/api/projects'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name }),
     }),
 
-  getProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`),
+  getProject: (id) => request(apiUrl(`/api/projects/${encodeURIComponent(id)}`)),
 
   saveProject: (project) =>
-    request(`/api/projects/${encodeURIComponent(project.id)}`, {
+    request(apiUrl(`/api/projects/${encodeURIComponent(project.id)}`), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ project }),
     }),
 
-  deleteProject: (id) => request(`/api/projects/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  deleteProject: (id) => request(apiUrl(`/api/projects/${encodeURIComponent(id)}`), { method: 'DELETE' }),
 
   searchVideos: (query) =>
-    request('/api/videos/search', {
+    request(apiUrl('/api/videos/search'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
     }),
 
-  listMaps: () => request('/api/maps'),
+  listMaps: () => request(apiUrl('/api/maps')),
 
   saveMap: (mindmap) =>
-    request('/api/maps', {
+    request(apiUrl('/api/maps'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mindmap }),
     }),
 
-  getMap: (id) => request(`/api/maps/${encodeURIComponent(id)}`),
+  getMap: (id) => request(apiUrl(`/api/maps/${encodeURIComponent(id)}`)),
 
-  deleteMap: (id) => request(`/api/maps/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  deleteMap: (id) => request(apiUrl(`/api/maps/${encodeURIComponent(id)}`), { method: 'DELETE' }),
 
   sourceViewUrl: (sourceId, ref) => {
     const params = new URLSearchParams();
@@ -68,8 +82,8 @@ export const api = {
       if (ref.quote) params.set('quote', ref.quote);
     }
     const query = params.toString();
-    return `/api/sources/${encodeURIComponent(sourceId)}/view${query ? `?${query}` : ''}`;
+    return apiUrl(`/api/sources/${encodeURIComponent(sourceId)}/view${query ? `?${query}` : ''}`);
   },
 
-  sourceFileUrl: (sourceId) => `/api/sources/${encodeURIComponent(sourceId)}/file`,
+  sourceFileUrl: (sourceId) => apiUrl(`/api/sources/${encodeURIComponent(sourceId)}/file`),
 };

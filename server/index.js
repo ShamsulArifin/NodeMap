@@ -32,6 +32,16 @@ fsp.mkdir(MAPS_DIR, { recursive: true });
 fsp.mkdir(PROJECTS_DIR, { recursive: true });
 
 const app = express();
+
+// Allow a static frontend (e.g. Vercel) to call a separately hosted API.
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  return next();
+});
+
 app.use(express.json({ limit: '20mb' }));
 
 const upload = multer({

@@ -1,28 +1,18 @@
 # NodeMap — Project-based Mind Map Generator
 
-Create a project, add study documents, choose which files to include, and generate an interactive **canvas** and **graph**. Each project opens in its own tab. Every node links back to its source, can be hidden or disconnected, and can be explored with related YouTube videos played inside the app.
+Create a project, add your study documents, choose which files to include, and generate an interactive **canvas** and **graph**. Each project opens in its own tab, keeps its own files and layout, and every card links back to the text it came from. Export results to Obsidian, watch related YouTube videos inside the app, and work offline.
 
-## Windows desktop app (Rust / Tauri)
+## Highlights
 
-The desktop build uses **Tauri v2** with a native WebView2 window, so it starts quickly and stays small. The Rust binary launches a bundled Node runtime that serves the existing React UI and API locally.
+- **Minimal, high-contrast UI** — flat black/white surfaces with a single bright accent; dark and light themes both high contrast.
+- **Projects with tabs** — create a project first, then add and select documents, then generate the map.
+- **Canvas + Graph** — draggable cards and an Obsidian-style force-directed graph.
+- **Source-linked cards** — open a split-source reader, highlight text, and create a card from a selection.
+- **Study tools** — tags, filters, hide/disconnect, backlinks, undo/redo, version history, command palette, in-app YouTube with focus mode.
+- **Exports** — Obsidian Canvas, Obsidian notes bundle, PNG/PDF map images, Markdown/Logseq/Notion bundle, and re-importable `.mindmap`.
+- **Windows desktop app** built with Rust/Tauri — fast startup, small installer, no separate server needed.
 
-```powershell
-npm install
-
-# Run the desktop app in development
-npm run desktop:dev
-
-# Build the Windows installer
-npm run desktop:build
-```
-
-- `npm run desktop:build` creates `src-tauri/target/release/bundle/nsis/NodeMap_1.0.0_x64-setup.exe`.
-- `npm run prepare:resources` copies the built UI, server and production-only npm packages into `src-tauri/app-core` for bundling.
-- Desktop data (projects, uploads) lives in `%APPDATA%\com.nodemap.desktop\data` and downloads go to your Windows Downloads folder.
-- Requirements: Rust, MSVC build tools and the WebView2 runtime (already present on most Windows 11/10 systems).
-- External links (YouTube, standalone source view) open in your default browser; video playback stays inside the app.
-
-## Quick start (browser)
+## Quick start
 
 ```bash
 cd mindmap-generator
@@ -30,67 +20,117 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173**, or `npm run build && npm start` and open **http://localhost:3001**.
+Open **http://localhost:5173**. `npm run dev` starts both the Vite frontend and the Express API. If you run only `npm run dev:client`, the API will be missing and actions will fail with a fetch error.
+
+For a production-style local run:
+
+```bash
+npm run build
+npm start
+```
+
+Then open **http://localhost:3001**.
+
+## Windows desktop app (Rust / Tauri)
+
+The desktop app uses **Tauri v2** with the system WebView2, so it starts quickly and stays small. The Rust binary launches a bundled Node runtime that serves the same React UI and API locally.
+
+```powershell
+npm install
+
+# Development
+npm run desktop:dev
+
+# Build the installer
+npm run desktop:build
+```
+
+- Installer: `src-tauri/target/release/bundle/nsis/NodeMap_1.0.0_x64-setup.exe` (~35 MB).
+- `npm run prepare:resources` copies the built UI, server and production-only npm packages into `src-tauri/app-core` for bundling.
+- Desktop data lives in `%APPDATA%\com.nodemap.desktop\data`; downloads go to your Windows Downloads folder.
+- Requirements: Rust, MSVC build tools and WebView2 (present on most Windows 10/11 systems).
+- External links open in the default browser; video playback stays inside the app.
+
+## Deploying to Vercel
+
+Vercel serves only the static React build. It cannot run the Express API, so `/api/*` requests return 404 unless the frontend points at a backend hosted elsewhere.
+
+1. Deploy `server/` as a Node service (Render, Railway, Fly.io, VPS, etc.).
+2. Set the Vercel environment variable `VITE_API_URL` to its public URL, without a trailing slash:
+   ```
+   VITE_API_URL=https://your-nodemap-api.onrender.com
+   ```
+3. Redeploy. The frontend calls `<VITE_API_URL>/api/...`, and the backend has CORS enabled.
+
+Without `VITE_API_URL`, project creation and the demo fall back to a **local-only mode** with a warning, but document parsing, saved projects, source links and video search require the backend. The desktop app includes the backend and needs no separate deployment.
+
+## Configuration
+
+Copy values from `.env.example` into your environment before starting the server:
+
+- `OPENAI_API_KEY`, `OPENAI_MODEL` — optional AI structuring of document outlines
+- `YOUTUBE_API_KEY` — optional official YouTube Data API v3 instead of public search results
+- `PORT` — API port (default `3001`)
+- `VITE_API_URL` — external backend URL for static deployments such as Vercel
 
 ## Workflow
 
-1. **+ New project** in the tab bar → name it.
-2. **+ Add documents** — select several `.txt`, `.md`, `.doc`, `.docx` or `.pdf` files.
-3. Tick the documents to include, then **Generate map**.
-4. Switch between **Canvas** and **Graph**; each project has its own tab, layout and state. Closed projects reopen from **Projects** / **All projects**.
-5. Select a card to inspect it, hide/disconnect it, tag it, or find a related video.
+1. Click **+ New project** in the tab bar and name it.
+2. Click **+ Add documents** and select one or more `.txt`, `.md`, `.markdown`, `.doc`, `.docx` or `.pdf` files.
+3. Tick the documents to include, then click **Generate map**.
+4. Switch between **Canvas** and **Graph** with the toggle. Each project has its own tab, layout, view choice and hidden nodes.
+5. Click a card to inspect its source, watch a related video, tag it, hide/disconnect it, or find connected cards.
 
 ## Features
 
-### Interface
-- Minimal, high-contrast styling: flat black surfaces, white text and one cyan accent, with no gradients or shadows.
-- Dark and light themes are both high contrast; toggle with the sun/moon button, and the choice is remembered.
-- If the local API is unavailable, creating a project and loading the demo still work in a local-only mode, and the app shows a warning instead of failing.
-
 ### Canvas and Graph
-- Draggable/resizable cards, inline titles and notes, colours, connections, pan/zoom, fit, add/delete, auto-arrange.
-- Obsidian-style dark force-directed graph with colours by source or card, labels toggle, node dragging and re-run layout.
+- Infinite canvas with draggable/resizable cards, inline titles and notes, colours, connections, pan/zoom, fit, add/delete and auto-arrange.
+- Obsidian-style dark force-directed graph: colour by source or card, toggle labels, drag nodes, re-run layout.
 - Search highlights cards in both views.
-- **Global graph** combines every open project, highlights concepts shared across projects, and lets you merge projects.
-- Click a global node to jump straight to its project and card.
+- **Global graph** combines every open project, highlights concepts shared between projects, and can merge projects. Clicking a node jumps to its project and card.
 
-### Source reader (8, 9)
-- **Open in source (split view)** opens the original text beside the map instead of a new tab, with the relevant block highlighted.
-- Select any text in the reader and click **+ Add as card** — a new card is created with that quote as its source excerpt and linked to the document branch.
-- PDF sources group blocks by page and offer a link to the original file.
+### Source reader
+- **Open in source (split view)** shows the document beside the map with the relevant block highlighted, instead of opening a new tab.
+- Select text in the reader and click **+ Add as card** to create a card carrying that quote as its source excerpt, linked to the document branch.
+- PDF blocks are grouped by page, with a link to the original file.
 
-### Hide, disconnect and backlinks (10, 11)
-- **Hide this node** excludes it and its children from both views; restore from the **Hidden nodes** list.
+### Hide, disconnect and backlinks
+- **Hide this node** removes it and its children from both views; restore them from the **Hidden nodes** list.
 - **Disconnect links** removes a card's connections without hiding it.
-- The **Connected nodes** panel lists linked cards, cards from the same source block, and cards with the same concept.
+- The **Connected nodes** panel lists linked cards, cards from the same source block and cards with the same concept.
 
-### Tags and filters (12)
-- Add/remove tags on any card.
-- **⛃ Filters** filters by tags, source document and card colour across both views. Save and reuse named filters per project.
+### Tags and filters
+- Add or remove tags on any card.
+- **⛃ Filters** filters by tags, source document and card colour in both views, with reusable named filters per project.
 
-### History and shortcuts (13, 14)
-- Structural edits are undoable with **↶ / ↷** or `Ctrl+Z` / `Ctrl+Shift+Z`; `Ctrl+S` saves.
-- **History** dialog restores earlier versions of a project.
-- **⌘K** / `Ctrl+K` opens a command palette for every major action.
+### History and shortcuts
+- Structural edits are undoable via **↶ / ↷**, `Ctrl+Z` and `Ctrl+Shift+Z`; `Ctrl+S` saves.
+- **History** restores earlier versions of a project.
+- **Ctrl+K** / `⌘K` opens a command palette for major actions.
 
-### Exports (15)
+### Exports
 - **Obsidian Canvas** (`.canvas`) and **Obsidian bundle** (`.zip` with wikilinked Markdown notes).
-- **Map image** (`.png`) and **Map PDF** (`.pdf`) from the current map.
+- **Map image** (`.png`) and **Map PDF** (`.pdf`).
 - **Notes bundle** (`.zip`) with a Markdown outline, Logseq pages and a Notion-ready index.
-- **NodeMap file** (`.mindmap`) to import the project again.
+- **NodeMap file** (`.mindmap`) that can be imported as a new project.
 
 ### Video study and AI
-- **▶ Find videos for this** searches YouTube for a node's topic and plays results in-app with **Focus mode**; notes written while watching are saved to the card.
-- Search uses YouTube's public results by default; set `YOUTUBE_API_KEY` for the official API.
-- Optionally enable AI structuring when adding documents (`OPENAI_API_KEY`); falls back to offline parsing on failure.
+- **▶ Find videos for this** searches YouTube for a node's topic and plays results inside the app with **Focus mode**. Notes written while watching are saved to the card.
+- Keyless search reads YouTube's public search results; `YOUTUBE_API_KEY` switches to the official API.
+- Optional AI structuring is available when adding documents and falls back to offline parsing on failure.
 
-### Offline (16)
-- Installable PWA with an offline app shell and cached reads. Open projects are restored from the server when online; the current project data is kept in the browser, so previously opened maps remain available offline.
+### Offline
+- Installable PWA with a cached app shell and cached API reads.
+- Projects opened in the browser are kept in `localStorage`, so they remain available offline.
+- Local-only projects created while the API is unavailable are also restored on reload.
 
 ## Storage
 
-- Uploads: `server/data/uploads/` · Projects: `server/data/projects/*.json` · Legacy maps: `server/data/maps/`
-- Browser: `localStorage` keys `nodemap.openProjects`, `nodemap.activeProject`, `nodemap.theme`, `nodemap.history.<projectId>`
+- Uploads: `server/data/uploads/`
+- Projects: `server/data/projects/*.json`
+- Legacy maps: `server/data/maps/`
+- Desktop: `%APPDATA%\com.nodemap.desktop\data`
+- Browser `localStorage`: `nodemap.openProjects`, `nodemap.activeProject`, `nodemap.theme`, `nodemap.localProjects`, `nodemap.history.<projectId>`
 
 ## Project structure
 
@@ -110,10 +150,17 @@ server/
   index.js, extractors.js, mindmap.js, youtube.js
 public/
   manifest.webmanifest, icon.svg, sw.js
+src-tauri/
+  src/main.rs, tauri.conf.json, binaries/node.exe, app-core/
+scripts/
+  prepare-tauri-resources.mjs
 ```
 
-## Notes / limitations
+## Notes and limitations
 
-- Scanned PDFs need OCR. Legacy `.doc` may need re-saving as `.docx`.
-- Keyless YouTube search depends on YouTube's public page markup; some videos disallow embedding.
+- Scanned/image-only PDFs need OCR before import.
+- Legacy `.doc` files depend on `word-extractor`; re-save as `.docx` if they cannot be read.
+- Keyless YouTube search depends on YouTube's public page markup, and some videos disallow embedding.
+- Offline structuring caps at 600 cards; AI structuring is capped at 220 blocks / 400 nodes per document.
 - Undo history keeps the most recent 15 versions per project in browser storage.
+- The Windows installer is unsigned; Windows SmartScreen may require **More info → Run anyway**.
