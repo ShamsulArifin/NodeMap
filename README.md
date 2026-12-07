@@ -45,6 +45,7 @@ Open **http://localhost:5173**, or `npm run build && npm start` and open **http:
 ### Interface
 - Minimal, high-contrast styling: flat black surfaces, white text and one cyan accent, with no gradients or shadows.
 - Dark and light themes are both high contrast; toggle with the sun/moon button, and the choice is remembered.
+- If the local API is unavailable, creating a project and loading the demo still work in a local-only mode, and the app shows a warning instead of failing.
 
 ### Canvas and Graph
 - Draggable/resizable cards, inline titles and notes, colours, connections, pan/zoom, fit, add/delete, auto-arrange.

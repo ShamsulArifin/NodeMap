@@ -1,5 +1,5 @@
 /* NodeMap service worker: offline app shell + cached API reads. */
-const CACHE = 'nodemap-v2';
+const CACHE = 'nodemap-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

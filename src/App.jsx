@@ -57,6 +57,31 @@ function pathToNode(root, id, path = []) {
   return [];
 }
 
+function localDemoMindmap() {
+  const blocks = [
+    { id: 'b0', index: 0, type: 'heading', level: 1, text: 'Study demo: Photosynthesis' },
+    { id: 'b1', index: 1, type: 'heading', level: 2, text: 'Light reactions' },
+    { id: 'b2', index: 2, type: 'list', level: 20, text: 'Capture sunlight' },
+    { id: 'b3', index: 3, type: 'list', level: 20, text: 'Split water molecules' },
+    { id: 'b4', index: 4, type: 'heading', level: 2, text: 'Calvin cycle' },
+    { id: 'b5', index: 5, type: 'list', level: 20, text: 'Fix carbon dioxide' },
+    { id: 'b6', index: 6, type: 'list', level: 20, text: 'Produce glucose' },
+    { id: 'b7', index: 7, type: 'heading', level: 2, text: 'Key terms' },
+    { id: 'b8', index: 8, type: 'paragraph', level: 10, text: 'Chlorophyll, ATP, NADPH' },
+  ];
+  return {
+    mindmap: {
+      sources: [{
+        id: 'src_demo_local',
+        name: 'demo-study.md',
+        type: 'md',
+        blocks,
+        fullText: blocks.map((block) => block.text).join('\n\n'),
+      }],
+    },
+  };
+}
+
 function findNode(root, id) {
   if (!root || !id) return null;
   if (root.id === id) return root;
@@ -157,12 +182,24 @@ export default function App() {
     } catch {
       ids = [];
     }
-    if (!ids.length) {
+    let localSaved = [];
+    try {
+      localSaved = JSON.parse(localStorage.getItem('nodemap.localProjects') || '[]');
+    } catch {
+      localSaved = [];
+    }
+    const localById = new Map(localSaved.map((project) => [project.id, project]));
+    const remoteIds = ids.filter((id) => !String(id || '').startsWith('local_'));
+    const localIds = ids.filter((id) => String(id || '').startsWith('local_'));
+
+    if (!remoteIds.length && !localIds.length) {
       hydratedRef.current = true;
       return;
     }
-    Promise.all(ids.map((id) => api.getProject(id).catch(() => null))).then((loaded) => {
-      const opened = loaded.filter(Boolean).map((item) => item.project).filter(Boolean);
+    Promise.all(remoteIds.map((id) => api.getProject(id).catch(() => null))).then((loaded) => {
+      const remote = loaded.filter(Boolean).map((item) => item.project).filter(Boolean);
+      const local = localIds.map((id) => localById.get(id)).filter(Boolean);
+      const opened = [...remote, ...local];
       hydratedRef.current = true;
       if (!opened.length) return;
       setProjects(opened);
@@ -175,13 +212,20 @@ export default function App() {
     if (!hydratedRef.current) return;
     try {
       localStorage.setItem(OPEN_KEY, JSON.stringify(projects.map((project) => project.id)));
+      localStorage.setItem('nodemap.localProjects', JSON.stringify(projects.filter((project) => String(project.id || '').startsWith('local_'))));
       if (activeId) localStorage.setItem(ACTIVE_KEY, activeId);
     } catch {
       // Ignore storage failures.
     }
   }, [projects, activeId]);
 
+  const isLocalProject = (project) => Boolean(project && String(project.id || '').startsWith('local_'));
+
   const saveActive = useCallback(async (project) => {
+    if (String(project.id || '').startsWith('local_')) {
+      setProjects((current) => current.map((item) => (item.id === project.id ? project : item)));
+      return project;
+    }
     try {
       const data = await api.saveProject(project);
       setProjects((current) => current.map((item) => (item.id === project.id ? data.project : item)));
@@ -325,22 +369,51 @@ export default function App() {
   };
 
   const createProject = async (name) => {
+    let project;
+    let offline = false;
     try {
       const data = await api.createProject(name);
-      setProjects((current) => [...current, data.project]);
-      setActiveId(data.project.id);
-      setCreateOpen(false);
-      setSelectedId(null);
-      setSearch('');
-      setMatches(new Set());
-      refreshList();
-      notify(`Project “${name}” created. Add your documents now.`, 'success');
-    } catch (error) {
-      notify(error.message, 'error');
+      project = data.project;
+    } catch {
+      offline = true;
+      const now = new Date().toISOString();
+      project = {
+        id: `local_${Date.now().toString(36)}`,
+        name,
+        createdAt: now,
+        updatedAt: now,
+        sources: [],
+        activeSourceIds: [],
+        root: null,
+        edges: [],
+        hiddenNodeIds: [],
+        view: 'canvas',
+      };
     }
+    setProjects((current) => [...current, project]);
+    setActiveId(project.id);
+    setCreateOpen(false);
+    setSelectedId(null);
+    setSearch('');
+    setMatches(new Set());
+    refreshList();
+    notify(
+      offline
+        ? `Project “${name}” created locally — the server is unavailable.`
+        : `Project “${name}” created. Add your documents now.`,
+      offline ? 'warning' : 'success',
+    );
   };
 
   const deleteProject = async (id) => {
+    if (String(id || '').startsWith('local_')) {
+      const next = projects.filter((project) => project.id !== id);
+      setProjects(next);
+      if (activeId === id) setActiveId(next.length ? next[0].id : null);
+      setProjectsOpen(false);
+      notify('Local project closed.', 'success');
+      return;
+    }
     try {
       await api.deleteProject(id);
       const next = projects.filter((project) => project.id !== id);
@@ -732,21 +805,49 @@ export default function App() {
   };
 
   const loadDemo = async () => {
+    let offline = false;
+    let data;
     try {
-      const data = await api.demo();
-      const created = await api.createProject('Study demo — Aurora launch');
+      data = await api.demo();
+    } catch {
+      offline = true;
+      data = localDemoMindmap();
+    }
+    let created;
+    try {
+        created = await api.createProject('Study demo — Aurora launch');
+      } catch {
+        offline = true;
+        const now = new Date().toISOString();
+        created = {
+          project: {
+            id: `local_${Date.now().toString(36)}`,
+            name: 'Study demo — Aurora launch',
+            createdAt: now,
+            updatedAt: now,
+          },
+        };
+      }
       const source = { ...data.mindmap.sources[0], tree: data.mindmap.root };
       const temp = { ...created.project, sources: [source], activeSourceIds: [source.id] };
       const built = buildProjectMap(temp);
       const project = { ...temp, ...built, hiddenNodeIds: [], view: 'canvas' };
-      const saved = await api.saveProject(project);
+      let saved;
+      try {
+        saved = await api.saveProject(project);
+      } catch {
+        offline = true;
+        saved = { project };
+      }
       setProjects((current) => [...current, saved.project]);
       setActiveId(saved.project.id);
       refreshList();
-      notify('Demo project created in a new tab.', 'success');
-    } catch (error) {
-      notify(error.message, 'error');
-    }
+    notify(
+      offline
+        ? 'Demo opened locally — the server is unavailable.'
+        : 'Demo project created in a new tab.',
+      offline ? 'warning' : 'success',
+    );
   };
 
   const saveFilter = (name, filter) => {

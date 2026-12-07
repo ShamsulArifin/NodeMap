@@ -1,0 +1,1748 @@
+{
+  "id": "prj_312c44b9-f4ac-4ba6-91fb-779214c11db5",
+  "name": "Study demo — Aurora launch",
+  "createdAt": "2026-12-07T06:37:08.596Z",
+  "updatedAt": "2026-12-07T06:37:08.602Z",
+  "sources": [
+    {
+      "id": "src_demo",
+      "name": "aurora-launch.md",
+      "type": "md",
+      "storedPath": null,
+      "size": 737,
+      "uploadedAt": "2026-12-07T06:37:08.593Z",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 1,
+          "text": "Aurora Product Launch",
+          "charStart": 0,
+          "id": "b0",
+          "index": 0,
+          "charEnd": 21
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Goals",
+          "charStart": 23,
+          "id": "b1",
+          "index": 1,
+          "charEnd": 28
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Grow trial signups by 30% in Q1",
+          "charStart": 30,
+          "id": "b2",
+          "index": 2,
+          "charEnd": 61
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Improve activation rate for new teams",
+          "charStart": 63,
+          "id": "b3",
+          "index": 3,
+          "charEnd": 100
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Reduce onboarding drop-off",
+          "charStart": 102,
+          "id": "b4",
+          "index": 4,
+          "charEnd": 128
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Plan",
+          "charStart": 130,
+          "id": "b5",
+          "index": 5,
+          "charEnd": 134
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Rewrite the onboarding checklist",
+          "charStart": 136,
+          "id": "b6",
+          "index": 6,
+          "charEnd": 168
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Ship in-product guides",
+          "charStart": 170,
+          "id": "b7",
+          "index": 7,
+          "charEnd": 192
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Launch a referral program",
+          "charStart": 194,
+          "id": "b8",
+          "index": 8,
+          "charEnd": 219
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Audience",
+          "charStart": 221,
+          "id": "b9",
+          "index": 9,
+          "charEnd": 229
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Startup teams",
+          "charStart": 231,
+          "id": "b10",
+          "index": 10,
+          "charEnd": 244
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Product leads",
+          "charStart": 246,
+          "id": "b11",
+          "index": 11,
+          "charEnd": 259
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Remote-first companies",
+          "charStart": 261,
+          "id": "b12",
+          "index": 12,
+          "charEnd": 283
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Startup teams",
+          "charStart": 285,
+          "id": "b13",
+          "index": 13,
+          "charEnd": 298
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Need fast setup",
+          "charStart": 300,
+          "id": "b14",
+          "index": 14,
+          "charEnd": 315
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Value clear templates",
+          "charStart": 317,
+          "id": "b15",
+          "index": 15,
+          "charEnd": 338
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Product leads",
+          "charStart": 340,
+          "id": "b16",
+          "index": 16,
+          "charEnd": 353
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Want shared workspaces",
+          "charStart": 355,
+          "id": "b17",
+          "index": 17,
+          "charEnd": 377
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Care about analytics",
+          "charStart": 379,
+          "id": "b18",
+          "index": 18,
+          "charEnd": 399
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Timeline",
+          "charStart": 401,
+          "id": "b19",
+          "index": 19,
+          "charEnd": 409
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "January: research and interviews",
+          "charStart": 411,
+          "id": "b20",
+          "index": 20,
+          "charEnd": 443
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "February: prototype and test",
+          "charStart": 445,
+          "id": "b21",
+          "index": 21,
+          "charEnd": 473
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "March: public launch",
+          "charStart": 475,
+          "id": "b22",
+          "index": 22,
+          "charEnd": 495
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Success metrics",
+          "charStart": 497,
+          "id": "b23",
+          "index": 23,
+          "charEnd": 512
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Trial to paid conversion",
+          "charStart": 514,
+          "id": "b24",
+          "index": 24,
+          "charEnd": 538
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Weekly active teams",
+          "charStart": 540,
+          "id": "b25",
+          "index": 25,
+          "charEnd": 559
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Time to first mind map",
+          "charStart": 561,
+          "id": "b26",
+          "index": 26,
+          "charEnd": 583
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Risks",
+          "charStart": 585,
+          "id": "b27",
+          "index": 27,
+          "charEnd": 590
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Limited engineering capacity",
+          "charStart": 592,
+          "id": "b28",
+          "index": 28,
+          "charEnd": 620
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Messaging may be too broad",
+          "charStart": 622,
+          "id": "b29",
+          "index": 29,
+          "charEnd": 648
+        },
+        {
+          "type": "list",
+          "level": 20,
+          "text": "Existing users need migration help",
+          "charStart": 650,
+          "id": "b30",
+          "index": 30,
+          "charEnd": 684
+        }
+      ],
+      "fullText": "Aurora Product Launch\n\nGoals\n\nGrow trial signups by 30% in Q1\n\nImprove activation rate for new teams\n\nReduce onboarding drop-off\n\nPlan\n\nRewrite the onboarding checklist\n\nShip in-product guides\n\nLaunch a referral program\n\nAudience\n\nStartup teams\n\nProduct leads\n\nRemote-first companies\n\nStartup teams\n\nNeed fast setup\n\nValue clear templates\n\nProduct leads\n\nWant shared workspaces\n\nCare about analytics\n\nTimeline\n\nJanuary: research and interviews\n\nFebruary: prototype and test\n\nMarch: public launch\n\nSuccess metrics\n\nTrial to paid conversion\n\nWeekly active teams\n\nTime to first mind map\n\nRisks\n\nLimited engineering capacity\n\nMessaging may be too broad\n\nExisting users need migration help",
+      "pages": null,
+      "tree": {
+        "id": "n0",
+        "label": "aurora-launch.md",
+        "kind": "root",
+        "children": [
+          {
+            "id": "n1",
+            "label": "Aurora Product Launch",
+            "kind": "heading",
+            "level": 1,
+            "children": [
+              {
+                "id": "n2",
+                "label": "Goals",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n3",
+                    "label": "Grow trial signups by 30% in Q1",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 2,
+                      "page": null,
+                      "excerpt": "Grow trial signups by 30% in Q1",
+                      "quote": "Grow trial signups by 30% in Q1",
+                      "charStart": 30,
+                      "charEnd": 61
+                    }
+                  },
+                  {
+                    "id": "n4",
+                    "label": "Improve activation rate for new teams",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 3,
+                      "page": null,
+                      "excerpt": "Improve activation rate for new teams",
+                      "quote": "Improve activation rate for new teams",
+                      "charStart": 63,
+                      "charEnd": 100
+                    }
+                  },
+                  {
+                    "id": "n5",
+                    "label": "Reduce onboarding drop-off",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 4,
+                      "page": null,
+                      "excerpt": "Reduce onboarding drop-off",
+                      "quote": "Reduce onboarding drop-off",
+                      "charStart": 102,
+                      "charEnd": 128
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 1,
+                  "page": null,
+                  "excerpt": "Goals",
+                  "quote": "Goals",
+                  "charStart": 23,
+                  "charEnd": 28
+                }
+              },
+              {
+                "id": "n6",
+                "label": "Plan",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n7",
+                    "label": "Rewrite the onboarding checklist",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 6,
+                      "page": null,
+                      "excerpt": "Rewrite the onboarding checklist",
+                      "quote": "Rewrite the onboarding checklist",
+                      "charStart": 136,
+                      "charEnd": 168
+                    }
+                  },
+                  {
+                    "id": "n8",
+                    "label": "Ship in-product guides",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 7,
+                      "page": null,
+                      "excerpt": "Ship in-product guides",
+                      "quote": "Ship in-product guides",
+                      "charStart": 170,
+                      "charEnd": 192
+                    }
+                  },
+                  {
+                    "id": "n9",
+                    "label": "Launch a referral program",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 8,
+                      "page": null,
+                      "excerpt": "Launch a referral program",
+                      "quote": "Launch a referral program",
+                      "charStart": 194,
+                      "charEnd": 219
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 5,
+                  "page": null,
+                  "excerpt": "Plan",
+                  "quote": "Plan",
+                  "charStart": 130,
+                  "charEnd": 134
+                }
+              },
+              {
+                "id": "n10",
+                "label": "Audience",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n11",
+                    "label": "Startup teams",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 10,
+                      "page": null,
+                      "excerpt": "Startup teams",
+                      "quote": "Startup teams",
+                      "charStart": 231,
+                      "charEnd": 244
+                    }
+                  },
+                  {
+                    "id": "n12",
+                    "label": "Product leads",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 11,
+                      "page": null,
+                      "excerpt": "Product leads",
+                      "quote": "Product leads",
+                      "charStart": 246,
+                      "charEnd": 259
+                    }
+                  },
+                  {
+                    "id": "n13",
+                    "label": "Remote-first companies",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 12,
+                      "page": null,
+                      "excerpt": "Remote-first companies",
+                      "quote": "Remote-first companies",
+                      "charStart": 261,
+                      "charEnd": 283
+                    }
+                  },
+                  {
+                    "id": "n14",
+                    "label": "Startup teams",
+                    "kind": "heading",
+                    "level": 3,
+                    "children": [
+                      {
+                        "id": "n15",
+                        "label": "Need fast setup",
+                        "kind": "list",
+                        "level": 20,
+                        "children": [],
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 14,
+                          "page": null,
+                          "excerpt": "Need fast setup",
+                          "quote": "Need fast setup",
+                          "charStart": 300,
+                          "charEnd": 315
+                        }
+                      },
+                      {
+                        "id": "n16",
+                        "label": "Value clear templates",
+                        "kind": "list",
+                        "level": 20,
+                        "children": [],
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 15,
+                          "page": null,
+                          "excerpt": "Value clear templates",
+                          "quote": "Value clear templates",
+                          "charStart": 317,
+                          "charEnd": 338
+                        }
+                      }
+                    ],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 13,
+                      "page": null,
+                      "excerpt": "Startup teams",
+                      "quote": "Startup teams",
+                      "charStart": 285,
+                      "charEnd": 298
+                    }
+                  },
+                  {
+                    "id": "n17",
+                    "label": "Product leads",
+                    "kind": "heading",
+                    "level": 3,
+                    "children": [
+                      {
+                        "id": "n18",
+                        "label": "Want shared workspaces",
+                        "kind": "list",
+                        "level": 20,
+                        "children": [],
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 17,
+                          "page": null,
+                          "excerpt": "Want shared workspaces",
+                          "quote": "Want shared workspaces",
+                          "charStart": 355,
+                          "charEnd": 377
+                        }
+                      },
+                      {
+                        "id": "n19",
+                        "label": "Care about analytics",
+                        "kind": "list",
+                        "level": 20,
+                        "children": [],
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 18,
+                          "page": null,
+                          "excerpt": "Care about analytics",
+                          "quote": "Care about analytics",
+                          "charStart": 379,
+                          "charEnd": 399
+                        }
+                      }
+                    ],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 16,
+                      "page": null,
+                      "excerpt": "Product leads",
+                      "quote": "Product leads",
+                      "charStart": 340,
+                      "charEnd": 353
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 9,
+                  "page": null,
+                  "excerpt": "Audience",
+                  "quote": "Audience",
+                  "charStart": 221,
+                  "charEnd": 229
+                }
+              },
+              {
+                "id": "n20",
+                "label": "Timeline",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n21",
+                    "label": "January: research and interviews",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 20,
+                      "page": null,
+                      "excerpt": "January: research and interviews",
+                      "quote": "January: research and interviews",
+                      "charStart": 411,
+                      "charEnd": 443
+                    }
+                  },
+                  {
+                    "id": "n22",
+                    "label": "February: prototype and test",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 21,
+                      "page": null,
+                      "excerpt": "February: prototype and test",
+                      "quote": "February: prototype and test",
+                      "charStart": 445,
+                      "charEnd": 473
+                    }
+                  },
+                  {
+                    "id": "n23",
+                    "label": "March: public launch",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 22,
+                      "page": null,
+                      "excerpt": "March: public launch",
+                      "quote": "March: public launch",
+                      "charStart": 475,
+                      "charEnd": 495
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 19,
+                  "page": null,
+                  "excerpt": "Timeline",
+                  "quote": "Timeline",
+                  "charStart": 401,
+                  "charEnd": 409
+                }
+              },
+              {
+                "id": "n24",
+                "label": "Success metrics",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n25",
+                    "label": "Trial to paid conversion",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 24,
+                      "page": null,
+                      "excerpt": "Trial to paid conversion",
+                      "quote": "Trial to paid conversion",
+                      "charStart": 514,
+                      "charEnd": 538
+                    }
+                  },
+                  {
+                    "id": "n26",
+                    "label": "Weekly active teams",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 25,
+                      "page": null,
+                      "excerpt": "Weekly active teams",
+                      "quote": "Weekly active teams",
+                      "charStart": 540,
+                      "charEnd": 559
+                    }
+                  },
+                  {
+                    "id": "n27",
+                    "label": "Time to first mind map",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 26,
+                      "page": null,
+                      "excerpt": "Time to first mind map",
+                      "quote": "Time to first mind map",
+                      "charStart": 561,
+                      "charEnd": 583
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 23,
+                  "page": null,
+                  "excerpt": "Success metrics",
+                  "quote": "Success metrics",
+                  "charStart": 497,
+                  "charEnd": 512
+                }
+              },
+              {
+                "id": "n28",
+                "label": "Risks",
+                "kind": "heading",
+                "level": 2,
+                "children": [
+                  {
+                    "id": "n29",
+                    "label": "Limited engineering capacity",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 28,
+                      "page": null,
+                      "excerpt": "Limited engineering capacity",
+                      "quote": "Limited engineering capacity",
+                      "charStart": 592,
+                      "charEnd": 620
+                    }
+                  },
+                  {
+                    "id": "n30",
+                    "label": "Messaging may be too broad",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 29,
+                      "page": null,
+                      "excerpt": "Messaging may be too broad",
+                      "quote": "Messaging may be too broad",
+                      "charStart": 622,
+                      "charEnd": 648
+                    }
+                  },
+                  {
+                    "id": "n31",
+                    "label": "Existing users need migration help",
+                    "kind": "list",
+                    "level": 20,
+                    "children": [],
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 30,
+                      "page": null,
+                      "excerpt": "Existing users need migration help",
+                      "quote": "Existing users need migration help",
+                      "charStart": 650,
+                      "charEnd": 684
+                    }
+                  }
+                ],
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 27,
+                  "page": null,
+                  "excerpt": "Risks",
+                  "quote": "Risks",
+                  "charStart": 585,
+                  "charEnd": 590
+                }
+              }
+            ],
+            "source": {
+              "sourceId": "src_demo",
+              "blockIndex": 0,
+              "page": null,
+              "excerpt": "Aurora Product Launch",
+              "quote": "Aurora Product Launch",
+              "charStart": 0,
+              "charEnd": 21
+            }
+          }
+        ],
+        "source": {
+          "sourceId": "src_demo",
+          "blockIndex": 0,
+          "page": null,
+          "excerpt": "Aurora Product Launch",
+          "quote": "Aurora Product Launch",
+          "charStart": 0,
+          "charEnd": 21
+        }
+      }
+    }
+  ],
+  "activeSourceIds": [
+    "src_demo"
+  ],
+  "root": {
+    "id": "root-prj_312c44b9-f4ac-4ba6-91fb-779214c11db5",
+    "label": "Study demo — Aurora launch",
+    "kind": "root",
+    "source": null,
+    "note": "",
+    "tags": [],
+    "color": 0,
+    "x": 0,
+    "y": 1312.5,
+    "width": 230,
+    "height": 108,
+    "children": [
+      {
+        "id": "n1",
+        "originId": "n0",
+        "label": "aurora-launch.md",
+        "kind": "document",
+        "source": {
+          "sourceId": "src_demo",
+          "blockIndex": 0,
+          "page": null,
+          "excerpt": "Aurora Product Launch",
+          "quote": "Aurora Product Launch",
+          "charStart": 0,
+          "charEnd": 21
+        },
+        "note": "",
+        "tags": [],
+        "color": 0,
+        "x": 300,
+        "y": 1312.5,
+        "width": 230,
+        "height": 108,
+        "children": [
+          {
+            "id": "n2",
+            "originId": "n1",
+            "label": "Aurora Product Launch",
+            "kind": "heading",
+            "source": {
+              "sourceId": "src_demo",
+              "blockIndex": 0,
+              "page": null,
+              "excerpt": "Aurora Product Launch",
+              "quote": "Aurora Product Launch",
+              "charStart": 0,
+              "charEnd": 21
+            },
+            "note": "",
+            "tags": [],
+            "color": 0,
+            "x": 600,
+            "y": 1312.5,
+            "width": 230,
+            "height": 108,
+            "children": [
+              {
+                "id": "n3",
+                "originId": "n2",
+                "label": "Goals",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 1,
+                  "page": null,
+                  "excerpt": "Goals",
+                  "quote": "Goals",
+                  "charStart": 23,
+                  "charEnd": 28
+                },
+                "note": "",
+                "tags": [],
+                "color": 0,
+                "x": 900,
+                "y": 125,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n4",
+                    "originId": "n3",
+                    "label": "Grow trial signups by 30% in Q1",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 2,
+                      "page": null,
+                      "excerpt": "Grow trial signups by 30% in Q1",
+                      "quote": "Grow trial signups by 30% in Q1",
+                      "charStart": 30,
+                      "charEnd": 61
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 0,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n5",
+                    "originId": "n4",
+                    "label": "Improve activation rate for new teams",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 3,
+                      "page": null,
+                      "excerpt": "Improve activation rate for new teams",
+                      "quote": "Improve activation rate for new teams",
+                      "charStart": 63,
+                      "charEnd": 100
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 125,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n6",
+                    "originId": "n5",
+                    "label": "Reduce onboarding drop-off",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 4,
+                      "page": null,
+                      "excerpt": "Reduce onboarding drop-off",
+                      "quote": "Reduce onboarding drop-off",
+                      "charStart": 102,
+                      "charEnd": 128
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 250,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "n7",
+                "originId": "n6",
+                "label": "Plan",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 5,
+                  "page": null,
+                  "excerpt": "Plan",
+                  "quote": "Plan",
+                  "charStart": 130,
+                  "charEnd": 134
+                },
+                "note": "",
+                "tags": [],
+                "color": 0,
+                "x": 900,
+                "y": 500,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n8",
+                    "originId": "n7",
+                    "label": "Rewrite the onboarding checklist",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 6,
+                      "page": null,
+                      "excerpt": "Rewrite the onboarding checklist",
+                      "quote": "Rewrite the onboarding checklist",
+                      "charStart": 136,
+                      "charEnd": 168
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 375,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n9",
+                    "originId": "n8",
+                    "label": "Ship in-product guides",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 7,
+                      "page": null,
+                      "excerpt": "Ship in-product guides",
+                      "quote": "Ship in-product guides",
+                      "charStart": 170,
+                      "charEnd": 192
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 500,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n10",
+                    "originId": "n9",
+                    "label": "Launch a referral program",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 8,
+                      "page": null,
+                      "excerpt": "Launch a referral program",
+                      "quote": "Launch a referral program",
+                      "charStart": 194,
+                      "charEnd": 219
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 625,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "n11",
+                "originId": "n10",
+                "label": "Audience",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 9,
+                  "page": null,
+                  "excerpt": "Audience",
+                  "quote": "Audience",
+                  "charStart": 221,
+                  "charEnd": 229
+                },
+                "note": "",
+                "tags": [],
+                "color": 0,
+                "x": 900,
+                "y": 1093.75,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n12",
+                    "originId": "n11",
+                    "label": "Startup teams",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 10,
+                      "page": null,
+                      "excerpt": "Startup teams",
+                      "quote": "Startup teams",
+                      "charStart": 231,
+                      "charEnd": 244
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 750,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n13",
+                    "originId": "n12",
+                    "label": "Product leads",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 11,
+                      "page": null,
+                      "excerpt": "Product leads",
+                      "quote": "Product leads",
+                      "charStart": 246,
+                      "charEnd": 259
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 875,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n14",
+                    "originId": "n13",
+                    "label": "Remote-first companies",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 12,
+                      "page": null,
+                      "excerpt": "Remote-first companies",
+                      "quote": "Remote-first companies",
+                      "charStart": 261,
+                      "charEnd": 283
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 1000,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n15",
+                    "originId": "n14",
+                    "label": "Startup teams",
+                    "kind": "heading",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 13,
+                      "page": null,
+                      "excerpt": "Startup teams",
+                      "quote": "Startup teams",
+                      "charStart": 285,
+                      "charEnd": 298
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 1187.5,
+                    "width": 230,
+                    "height": 108,
+                    "children": [
+                      {
+                        "id": "n16",
+                        "originId": "n15",
+                        "label": "Need fast setup",
+                        "kind": "list",
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 14,
+                          "page": null,
+                          "excerpt": "Need fast setup",
+                          "quote": "Need fast setup",
+                          "charStart": 300,
+                          "charEnd": 315
+                        },
+                        "note": "",
+                        "tags": [],
+                        "color": 0,
+                        "x": 1500,
+                        "y": 1125,
+                        "width": 230,
+                        "height": 108,
+                        "children": []
+                      },
+                      {
+                        "id": "n17",
+                        "originId": "n16",
+                        "label": "Value clear templates",
+                        "kind": "list",
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 15,
+                          "page": null,
+                          "excerpt": "Value clear templates",
+                          "quote": "Value clear templates",
+                          "charStart": 317,
+                          "charEnd": 338
+                        },
+                        "note": "",
+                        "tags": [],
+                        "color": 0,
+                        "x": 1500,
+                        "y": 1250,
+                        "width": 230,
+                        "height": 108,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "n18",
+                    "originId": "n17",
+                    "label": "Product leads",
+                    "kind": "heading",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 16,
+                      "page": null,
+                      "excerpt": "Product leads",
+                      "quote": "Product leads",
+                      "charStart": 340,
+                      "charEnd": 353
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 1437.5,
+                    "width": 230,
+                    "height": 108,
+                    "children": [
+                      {
+                        "id": "n19",
+                        "originId": "n18",
+                        "label": "Want shared workspaces",
+                        "kind": "list",
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 17,
+                          "page": null,
+                          "excerpt": "Want shared workspaces",
+                          "quote": "Want shared workspaces",
+                          "charStart": 355,
+                          "charEnd": 377
+                        },
+                        "note": "",
+                        "tags": [],
+                        "color": 0,
+                        "x": 1500,
+                        "y": 1375,
+                        "width": 230,
+                        "height": 108,
+                        "children": []
+                      },
+                      {
+                        "id": "n20",
+                        "originId": "n19",
+                        "label": "Care about analytics",
+                        "kind": "list",
+                        "source": {
+                          "sourceId": "src_demo",
+                          "blockIndex": 18,
+                          "page": null,
+                          "excerpt": "Care about analytics",
+                          "quote": "Care about analytics",
+                          "charStart": 379,
+                          "charEnd": 399
+                        },
+                        "note": "",
+                        "tags": [],
+                        "color": 0,
+                        "x": 1500,
+                        "y": 1500,
+                        "width": 230,
+                        "height": 108,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "n21",
+                "originId": "n20",
+                "label": "Timeline",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 19,
+                  "page": null,
+                  "excerpt": "Timeline",
+                  "quote": "Timeline",
+                  "charStart": 401,
+                  "charEnd": 409
+                },
+                "note": "",
+                "tags": [],
+                "color": 0,
+                "x": 900,
+                "y": 1750,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n22",
+                    "originId": "n21",
+                    "label": "January: research and interviews",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 20,
+                      "page": null,
+                      "excerpt": "January: research and interviews",
+                      "quote": "January: research and interviews",
+                      "charStart": 411,
+                      "charEnd": 443
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 1625,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n23",
+                    "originId": "n22",
+                    "label": "February: prototype and test",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 21,
+                      "page": null,
+                      "excerpt": "February: prototype and test",
+                      "quote": "February: prototype and test",
+                      "charStart": 445,
+                      "charEnd": 473
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 1750,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n24",
+                    "originId": "n23",
+                    "label": "March: public launch",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 22,
+                      "page": null,
+                      "excerpt": "March: public launch",
+                      "quote": "March: public launch",
+                      "charStart": 475,
+                      "charEnd": 495
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 1875,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "n25",
+                "originId": "n24",
+                "label": "Success metrics",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 23,
+                  "page": null,
+                  "excerpt": "Success metrics",
+                  "quote": "Success metrics",
+                  "charStart": 497,
+                  "charEnd": 512
+                },
+                "note": "",
+                "tags": [],
+                "color": 0,
+                "x": 900,
+                "y": 2125,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n26",
+                    "originId": "n25",
+                    "label": "Trial to paid conversion",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 24,
+                      "page": null,
+                      "excerpt": "Trial to paid conversion",
+                      "quote": "Trial to paid conversion",
+                      "charStart": 514,
+                      "charEnd": 538
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 2000,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n27",
+                    "originId": "n26",
+                    "label": "Weekly active teams",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 25,
+                      "page": null,
+                      "excerpt": "Weekly active teams",
+                      "quote": "Weekly active teams",
+                      "charStart": 540,
+                      "charEnd": 559
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 2125,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n28",
+                    "originId": "n27",
+                    "label": "Time to first mind map",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 26,
+                      "page": null,
+                      "excerpt": "Time to first mind map",
+                      "quote": "Time to first mind map",
+                      "charStart": 561,
+                      "charEnd": 583
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 2250,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "n29",
+                "originId": "n28",
+                "label": "Risks",
+                "kind": "heading",
+                "source": {
+                  "sourceId": "src_demo",
+                  "blockIndex": 27,
+                  "page": null,
+                  "excerpt": "Risks",
+                  "quote": "Risks",
+                  "charStart": 585,
+                  "charEnd": 590
+                },
+                "note": "",
+                "tags": [],
+                "color": 0,
+                "x": 900,
+                "y": 2500,
+                "width": 230,
+                "height": 108,
+                "children": [
+                  {
+                    "id": "n30",
+                    "originId": "n29",
+                    "label": "Limited engineering capacity",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 28,
+                      "page": null,
+                      "excerpt": "Limited engineering capacity",
+                      "quote": "Limited engineering capacity",
+                      "charStart": 592,
+                      "charEnd": 620
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 2375,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n31",
+                    "originId": "n30",
+                    "label": "Messaging may be too broad",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 29,
+                      "page": null,
+                      "excerpt": "Messaging may be too broad",
+                      "quote": "Messaging may be too broad",
+                      "charStart": 622,
+                      "charEnd": 648
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 2500,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  },
+                  {
+                    "id": "n32",
+                    "originId": "n31",
+                    "label": "Existing users need migration help",
+                    "kind": "list",
+                    "source": {
+                      "sourceId": "src_demo",
+                      "blockIndex": 30,
+                      "page": null,
+                      "excerpt": "Existing users need migration help",
+                      "quote": "Existing users need migration help",
+                      "charStart": 650,
+                      "charEnd": 684
+                    },
+                    "note": "",
+                    "tags": [],
+                    "color": 0,
+                    "x": 1200,
+                    "y": 2625,
+                    "width": 230,
+                    "height": 108,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "e-root-prj_312c44b9-f4ac-4ba6-91fb-779214c11db5-n1",
+      "from": "root-prj_312c44b9-f4ac-4ba6-91fb-779214c11db5",
+      "to": "n1"
+    },
+    {
+      "id": "e-n1-n2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e-n2-n3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e-n3-n4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e-n3-n5",
+      "from": "n3",
+      "to": "n5"
+    },
+    {
+      "id": "e-n3-n6",
+      "from": "n3",
+      "to": "n6"
+    },
+    {
+      "id": "e-n2-n7",
+      "from": "n2",
+      "to": "n7"
+    },
+    {
+      "id": "e-n7-n8",
+      "from": "n7",
+      "to": "n8"
+    },
+    {
+      "id": "e-n7-n9",
+      "from": "n7",
+      "to": "n9"
+    },
+    {
+      "id": "e-n7-n10",
+      "from": "n7",
+      "to": "n10"
+    },
+    {
+      "id": "e-n2-n11",
+      "from": "n2",
+      "to": "n11"
+    },
+    {
+      "id": "e-n11-n12",
+      "from": "n11",
+      "to": "n12"
+    },
+    {
+      "id": "e-n11-n13",
+      "from": "n11",
+      "to": "n13"
+    },
+    {
+      "id": "e-n11-n14",
+      "from": "n11",
+      "to": "n14"
+    },
+    {
+      "id": "e-n11-n15",
+      "from": "n11",
+      "to": "n15"
+    },
+    {
+      "id": "e-n15-n16",
+      "from": "n15",
+      "to": "n16"
+    },
+    {
+      "id": "e-n15-n17",
+      "from": "n15",
+      "to": "n17"
+    },
+    {
+      "id": "e-n11-n18",
+      "from": "n11",
+      "to": "n18"
+    },
+    {
+      "id": "e-n18-n19",
+      "from": "n18",
+      "to": "n19"
+    },
+    {
+      "id": "e-n18-n20",
+      "from": "n18",
+      "to": "n20"
+    },
+    {
+      "id": "e-n2-n21",
+      "from": "n2",
+      "to": "n21"
+    },
+    {
+      "id": "e-n21-n22",
+      "from": "n21",
+      "to": "n22"
+    },
+    {
+      "id": "e-n21-n23",
+      "from": "n21",
+      "to": "n23"
+    },
+    {
+      "id": "e-n21-n24",
+      "from": "n21",
+      "to": "n24"
+    },
+    {
+      "id": "e-n2-n25",
+      "from": "n2",
+      "to": "n25"
+    },
+    {
+      "id": "e-n25-n26",
+      "from": "n25",
+      "to": "n26"
+    },
+    {
+      "id": "e-n25-n27",
+      "from": "n25",
+      "to": "n27"
+    },
+    {
+      "id": "e-n25-n28",
+      "from": "n25",
+      "to": "n28"
+    },
+    {
+      "id": "e-n2-n29",
+      "from": "n2",
+      "to": "n29"
+    },
+    {
+      "id": "e-n29-n30",
+      "from": "n29",
+      "to": "n30"
+    },
+    {
+      "id": "e-n29-n31",
+      "from": "n29",
+      "to": "n31"
+    },
+    {
+      "id": "e-n29-n32",
+      "from": "n29",
+      "to": "n32"
+    }
+  ],
+  "hiddenNodeIds": [],
+  "view": "canvas"
+}

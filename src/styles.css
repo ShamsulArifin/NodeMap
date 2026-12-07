@@ -901,6 +901,22 @@ a { color: var(--accent-text); }
 .video-notes small { font-size: 10px; color: var(--text-faint); }
 .video-find-button { border-color: var(--accent); color: var(--accent-text); }
 
+/* ---------- global error banner ---------- */
+.fatal-error {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 100;
+  max-width: 420px;
+  padding: 10px 13px;
+  background: var(--danger);
+  color: #ffffff;
+  border: 1px solid var(--danger);
+  border-radius: 2px;
+  font-size: 12px;
+  word-break: break-word;
+}
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed;
