@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import GraphView from './GraphView';
 import { buildGlobalGraph, findSharedConcepts } from '../lib/mindmap';
+import { collectNodes } from '../lib/obsidian';
 
 export default function GlobalGraph({ projects, onClose, onNavigate, onMerge }) {
   const graph = useMemo(() => buildGlobalGraph(projects), [projects]);
+  const graphNodes = useMemo(() => collectNodes(graph.root), [graph]);
   const shared = useMemo(() => findSharedConcepts(projects), [projects]);
   const sources = useMemo(() => projects.flatMap((project) => project.sources || []), [projects]);
 
@@ -54,8 +56,9 @@ export default function GlobalGraph({ projects, onClose, onNavigate, onMerge }) 
               edges={graph.edges}
               sources={sources}
               selectedId={null}
-              onSelect={(node) => {
-                if (node.projectId && node.originId) onNavigate(node.projectId, node.originId);
+              onSelect={(nodeId) => {
+                const target = graphNodes.find((node) => node.id === nodeId);
+                if (target && target.projectId && target.originId) onNavigate(target.projectId, target.originId);
               }}
               matches={new Set()}
               zoomSignal={{ type: 'reset', stamp: 1 }}
