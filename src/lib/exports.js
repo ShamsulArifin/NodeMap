@@ -2,6 +2,14 @@ import JSZipLib from 'jszip';
 import { collectNodes, wikiName } from './obsidian';
 import { wrapLabel } from './layout';
 
+function safeName(value) {
+  return String(value || 'Untitled')
+    .replace(/[\\/:*?"<>|#^\[\]]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 70) || 'Untitled';
+}
+
 function escapeXml(value) {
   return String(value == null ? '' : value)
     .replace(/&/g, '&amp;')
@@ -148,6 +156,37 @@ export function buildMarkdownOutline(project) {
   };
   visit(project.root, 0);
   return lines.join('\n');
+}
+
+export async function buildProjectBundle(project, getFile) {
+  const zip = new JSZipLib();
+  const base = safeName(project.name || 'mindmap');
+  zip.file(`${base}.mindmap`, JSON.stringify(project, null, 2));
+
+  const files = zip.folder('files');
+  for (const source of project.sources || []) {
+    const match = String(source.storedPath || '').match(/^local:\/\/(.+)$/);
+    if (!match || !getFile) continue;
+    const record = await getFile(match[1]);
+    if (record && record.blob) files.file(source.name || match[1], record.blob);
+  }
+  return zip.generateAsync({ type: 'blob' });
+}
+
+export async function readProjectBundle(file) {
+  const zip = await JSZipLib.loadAsync(await file.arrayBuffer());
+  const entry = Object.keys(zip.files).find((name) => name.endsWith('.mindmap') && !name.startsWith('files/'));
+  if (!entry) throw new Error('This zip does not contain a .mindmap project file.');
+  const project = JSON.parse(await zip.file(entry).async('string'));
+  const files = new Map();
+  const folder = zip.folder('files');
+  if (folder) {
+    for (const source of project.sources || []) {
+      const item = zip.file(`files/${source.name}`);
+      if (item) files.set(source.name, await item.async('blob'));
+    }
+  }
+  return { project, files };
 }
 
 export async function buildNotionBundle(project) {

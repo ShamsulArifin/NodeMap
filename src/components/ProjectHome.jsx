@@ -8,6 +8,7 @@ export default function ProjectHome({
   onGenerate,
   onDeleteProject,
   generating,
+  offline,
 }) {
   const [enhance, setEnhance] = useState(false);
   const selected = (project.activeSourceIds || []).length;
@@ -27,9 +28,9 @@ export default function ProjectHome({
           <button type="button" className="primary-button" onClick={() => onAddFiles(enhance)} disabled={generating}>
             {generating ? 'Reading files…' : '+ Add documents'}
           </button>
-          <label className={`inline-check ${generating ? 'disabled' : ''}`}>
-            <input type="checkbox" checked={enhance} disabled={generating} onChange={(event) => setEnhance(event.target.checked)} />
-            Enhance structure with AI
+          <label className={`inline-check ${generating || offline ? 'disabled' : ''}`}>
+            <input type="checkbox" checked={enhance && !offline} disabled={generating || offline} onChange={(event) => setEnhance(event.target.checked)} />
+            {offline ? 'AI needs a connected backend' : 'Enhance structure with AI'}
           </label>
         </div>
 

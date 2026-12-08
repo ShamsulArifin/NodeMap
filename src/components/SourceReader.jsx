@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from '../lib/api';
 
-export default function SourceReader({ source, sourceRef, onClose, onAddCard }) {
+export default function SourceReader({ source, sourceRef, onClose, onAddCard, offline }) {
   const containerRef = useRef(null);
   const [selection, setSelection] = useState(null);
 
@@ -80,7 +80,7 @@ export default function SourceReader({ source, sourceRef, onClose, onAddCard }) 
       {source && source.storedPath && (
         <div className="reader-footer">
           <a href={api.sourceFileUrl(source.id)} target="_blank" rel="noopener noreferrer">Download original file ↗</a>
-          <a href={api.sourceViewUrl(source.id, sourceRef)} target="_blank" rel="noopener noreferrer">Open standalone view ↗</a>
+          {!offline && <a href={api.sourceViewUrl(source.id, sourceRef)} target="_blank" rel="noopener noreferrer">Open standalone view ↗</a>}
         </div>
       )}
     </section>

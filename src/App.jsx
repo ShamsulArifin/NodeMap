@@ -15,7 +15,22 @@ import { api } from './lib/api';
 import { layoutTree } from './lib/layout';
 import { buildCanvas, buildObsidianBundle, collectNodes } from './lib/obsidian';
 import { buildProjectMap, expandHidden } from './lib/mindmap';
-import { buildNotionBundle, exportMapPdf, exportMapPng } from './lib/exports';
+import { buildNotionBundle, exportMapPdf, exportMapPng, buildProjectBundle, readProjectBundle } from './lib/exports';
+import { parseLocalFile, localFileId } from './lib/browserParse';
+import {
+  deleteFileLocal,
+  deleteProjectLocal,
+  getFileLocal,
+  getProjectLocal,
+  listProjectsLocal,
+  saveFileLocal,
+  saveProjectLocal,
+} from './lib/localStore';
+
+const STATIC_HOST = typeof window !== 'undefined'
+  && import.meta.env.PROD
+  && !import.meta.env.VITE_API_URL
+  && !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
 const OPEN_KEY = 'nodemap.openProjects';
 const ACTIVE_KEY = 'nodemap.activeProject';
@@ -116,6 +131,7 @@ export default function App() {
   const projectsRef = useRef([]);
   const noteSaveTimerRef = useRef(null);
 
+  const [localMode, setLocalMode] = useState(STATIC_HOST || import.meta.env.VITE_LOCAL_MODE === 'true');
   const [projects, setProjects] = useState([]);
   const [activeId, setActiveId] = useState(null);
   const [projectList, setProjectList] = useState([]);
@@ -174,10 +190,17 @@ export default function App() {
   }, []);
 
   const refreshList = useCallback(() => {
+    if (localMode) {
+      listProjectsLocal().then((projects) => setProjectList(projects)).catch(() => {});
+      return;
+    }
     api.listProjects().then((data) => setProjectList(data.projects || [])).catch(() => {});
-  }, []);
+  }, [localMode]);
 
   useEffect(() => {
+    api.status()
+      .then((data) => setLlmAvailable(Boolean(data.llmAvailable)))
+      .catch(() => setLocalMode(true));
     refreshList();
     let ids = [];
     try {
@@ -185,24 +208,29 @@ export default function App() {
     } catch {
       ids = [];
     }
-    let localSaved = [];
+    let legacyLocal = [];
     try {
-      localSaved = JSON.parse(localStorage.getItem('nodemap.localProjects') || '[]');
+      legacyLocal = JSON.parse(localStorage.getItem('nodemap.localProjects') || '[]');
     } catch {
-      localSaved = [];
+      legacyLocal = [];
     }
-    const localById = new Map(localSaved.map((project) => [project.id, project]));
-    const remoteIds = ids.filter((id) => !String(id || '').startsWith('local_'));
-    const localIds = ids.filter((id) => String(id || '').startsWith('local_'));
 
-    if (!remoteIds.length && !localIds.length) {
+    if (!ids.length && !legacyLocal.length) {
       hydratedRef.current = true;
       return;
     }
-    Promise.all(remoteIds.map((id) => api.getProject(id).catch(() => null))).then((loaded) => {
-      const remote = loaded.filter(Boolean).map((item) => item.project).filter(Boolean);
-      const local = localIds.map((id) => localById.get(id)).filter(Boolean);
-      const opened = [...remote, ...local];
+
+    const loaders = ids.filter(Boolean).map((id) => (
+      localMode
+        ? getProjectLocal(id)
+        : api.getProject(id).then((data) => data.project).catch(() => null)
+    ));
+
+    Promise.all(loaders).then((loaded) => {
+      const opened = loaded.filter(Boolean);
+      legacyLocal.forEach((project) => {
+        if (project && !opened.some((item) => item.id === project.id)) opened.push(project);
+      });
       hydratedRef.current = true;
       if (!opened.length) return;
       setProjects(opened);
@@ -225,8 +253,14 @@ export default function App() {
   const isLocalProject = (project) => Boolean(project && String(project.id || '').startsWith('local_'));
 
   const saveActive = useCallback(async (project) => {
-    if (String(project.id || '').startsWith('local_')) {
+    if (localMode || String(project.id || '').startsWith('local_')) {
+      try {
+        await saveProjectLocal(project);
+      } catch {
+        // IndexedDB may be unavailable; the in-memory copy still works.
+      }
       setProjects((current) => current.map((item) => (item.id === project.id ? project : item)));
+      refreshList();
       return project;
     }
     try {
@@ -238,7 +272,7 @@ export default function App() {
       notify(error.message || 'Could not save the project.', 'error');
       return null;
     }
-  }, [notify, refreshList]);
+  }, [notify, refreshList, localMode]);
 
   const updateActive = (updater) => {
     if (!activeProject) return null;
@@ -348,8 +382,15 @@ export default function App() {
       return;
     }
     try {
-      const data = await api.getProject(id);
-      setProjects((current) => [...current, data.project]);
+      let project;
+      if (localMode) {
+        project = await getProjectLocal(id);
+        if (!project) throw new Error('Project not found on this device.');
+      } else {
+        const data = await api.getProject(id);
+        project = data.project;
+      }
+      setProjects((current) => [...current, project]);
       setActiveId(id);
       setSelectedId(null);
       setMatches(new Set());
@@ -357,7 +398,7 @@ export default function App() {
       setVideoNodeId(null);
       setZoomSignal({ type: 'reset', stamp: Date.now() });
     } catch (error) {
-      notify(error.message, 'error');
+      notify(error.message || 'Could not open the project.', 'error');
     }
   };
 
@@ -372,26 +413,33 @@ export default function App() {
   };
 
   const createProject = async (name) => {
-    let project;
-    let offline = false;
-    try {
-      const data = await api.createProject(name);
-      project = data.project;
-    } catch {
-      offline = true;
-      const now = new Date().toISOString();
-      project = {
-        id: `local_${Date.now().toString(36)}`,
-        name,
-        createdAt: now,
-        updatedAt: now,
-        sources: [],
-        activeSourceIds: [],
-        root: null,
-        edges: [],
-        hiddenNodeIds: [],
-        view: 'canvas',
-      };
+    const now = new Date().toISOString();
+    const localProject = {
+      id: `local_${Date.now().toString(36)}`,
+      name,
+      createdAt: now,
+      updatedAt: now,
+      sources: [],
+      activeSourceIds: [],
+      root: null,
+      edges: [],
+      hiddenNodeIds: [],
+      view: 'canvas',
+    };
+
+    let project = localProject;
+    let offline = localMode;
+    if (!localMode) {
+      try {
+        const data = await api.createProject(name);
+        project = data.project;
+      } catch {
+        offline = true;
+        project = localProject;
+      }
+    }
+    if (offline) {
+      try { await saveProjectLocal(project); } catch { /* storage may be unavailable */ }
     }
     setProjects((current) => [...current, project]);
     setActiveId(project.id);
@@ -402,19 +450,30 @@ export default function App() {
     refreshList();
     notify(
       offline
-        ? `Project “${name}” created locally — the server is unavailable.`
+        ? `Project “${name}” saved on this device. Export it to move it elsewhere.`
         : `Project “${name}” created. Add your documents now.`,
       offline ? 'warning' : 'success',
     );
   };
 
   const deleteProject = async (id) => {
-    if (String(id || '').startsWith('local_')) {
-      const next = projects.filter((project) => project.id !== id);
+    if (localMode || String(id || '').startsWith('local_')) {
+      const project = projects.find((item) => item.id === id);
+      try {
+        await deleteProjectLocal(id);
+        if (project) {
+          (project.sources || []).forEach((source) => {
+            const fileId = localFileId(source);
+            if (fileId) deleteFileLocal(fileId).catch(() => {});
+          });
+        }
+      } catch { /* storage may be unavailable */ }
+      const next = projects.filter((item) => item.id !== id);
       setProjects(next);
       if (activeId === id) setActiveId(next.length ? next[0].id : null);
       setProjectsOpen(false);
-      notify('Local project closed.', 'success');
+      refreshList();
+      notify('Project deleted from this device.', 'success');
       return;
     }
     try {
@@ -443,11 +502,19 @@ export default function App() {
     const sources = [];
     for (const file of files) {
       try {
-        const data = await api.parse(file, enhanceRef.current);
-        sources.push({ ...data.mindmap.sources[0], tree: data.mindmap.root });
+        if (localMode) {
+          const parsed = await parseLocalFile(file);
+          sources.push({ ...parsed.source, tree: null });
+        } else {
+          const data = await api.parse(file, enhanceRef.current);
+          sources.push({ ...data.mindmap.sources[0], tree: data.mindmap.root });
+        }
       } catch (error) {
         notify(`${file.name}: ${error.message}`, 'error');
       }
+    }
+    if (localMode && enhanceRef.current) {
+      notify('AI structuring needs a server; documents were structured offline.', 'warning');
     }
     if (sources.length) {
       editAndSave((project) => ({
@@ -469,6 +536,9 @@ export default function App() {
   };
 
   const removeSource = (id) => {
+    const source = (activeProject.sources || []).find((item) => item.id === id);
+    const fileId = source && localFileId(source);
+    if (fileId) deleteFileLocal(fileId).catch(() => {});
     editAndSave((project) => ({
       ...project,
       sources: (project.sources || []).filter((source) => source.id !== id),
@@ -788,31 +858,70 @@ export default function App() {
     }
   };
 
+  const exportProjectBundle = async () => {
+    if (!activeProject) return;
+    try {
+      const blob = await buildProjectBundle(activeProject, getFileLocal);
+      downloadBlob(blob, `${fileBase(activeProject.name)}-project.zip`);
+      setExportOpen(false);
+      notify('Project bundle exported (map + original files).', 'success');
+    } catch (error) {
+      notify(error.message, 'error');
+    }
+  };
+
   const handleImport = async (event) => {
     const file = event.target.files && event.target.files[0];
     event.target.value = '';
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text());
-      if (!parsed || !parsed.root || !Array.isArray(parsed.root.children)) {
-        throw new Error('This file is not a valid .mindmap file.');
+      let parsed;
+      let bundledFiles = new Map();
+      if (file.name.toLowerCase().endsWith('.zip')) {
+        const bundle = await readProjectBundle(file);
+        parsed = bundle.project;
+        bundledFiles = bundle.files;
+      } else {
+        parsed = JSON.parse(await file.text());
       }
-      const name = parsed.name || parsed.title || file.name.replace(/\.mindmap$/, '');
-      const created = await api.createProject(name);
-      const project = {
+      if (!parsed || !parsed.root || !Array.isArray(parsed.root.children)) {
+        throw new Error('This file is not a valid .mindmap or project bundle.');
+      }
+      const name = parsed.name || parsed.title || file.name.replace(/\.(mindmap|zip)$/, '') || 'Imported project';
+      const now = new Date().toISOString();
+      let project = {
         ...parsed,
-        id: created.project.id,
         name,
-        createdAt: created.project.createdAt,
+        createdAt: parsed.createdAt || now,
+        updatedAt: now,
         sources: parsed.sources || [],
         activeSourceIds: (parsed.sources || []).map((source) => source.id),
         hiddenNodeIds: parsed.hiddenNodeIds || [],
         edges: parsed.edges || [],
         view: 'canvas',
       };
-      const saved = await api.saveProject(project);
-      setProjects((current) => [...current, saved.project]);
-      setActiveId(saved.project.id);
+
+      for (const source of project.sources) {
+        const blob = bundledFiles.get(source.name);
+        if (!blob) continue;
+        const existing = String(source.storedPath || '').match(/^local:\/\/(.+)$/);
+        const fileId = existing ? existing[1] : `src_import_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+        source.storedPath = `local://${fileId}`;
+        source.localFile = true;
+        try { await saveFileLocal(fileId, blob, source.name); } catch { /* storage may be unavailable */ }
+      }
+
+      if (localMode) {
+        project.id = `local_${Date.now().toString(36)}`;
+        try { await saveProjectLocal(project); } catch { /* ignore */ }
+      } else {
+        const created = await api.createProject(name);
+        project.id = created.project.id;
+        const saved = await api.saveProject(project);
+        project = saved.project;
+      }
+      setProjects((current) => [...current, project]);
+      setActiveId(project.id);
       refreshList();
       notify('Imported as a new project.', 'success');
     } catch (error) {
@@ -820,47 +929,75 @@ export default function App() {
     }
   };
 
+  const downloadSourceFile = async (source) => {
+    const fileId = localFileId(source);
+    if (fileId) {
+      try {
+        const record = await getFileLocal(fileId);
+        if (record && record.blob) {
+          downloadBlob(record.blob, record.name || source.name || 'document');
+          return;
+        }
+      } catch {
+        // Fall through to the server URL.
+      }
+    }
+    if (!localMode && source && source.storedPath) {
+      window.open(api.sourceFileUrl(source.id), '_blank', 'noopener');
+    } else {
+      notify('Original file is not available in this project.', 'warning');
+    }
+  };
+
   const loadDemo = async () => {
-    let offline = false;
+    let offline = localMode;
     let data;
     try {
-      data = await api.demo();
+      data = offline ? localDemoMindmap() : await api.demo();
     } catch {
       offline = true;
       data = localDemoMindmap();
     }
-    let created;
-    try {
-        created = await api.createProject('Study demo — Aurora launch');
-      } catch {
-        offline = true;
-        const now = new Date().toISOString();
-        created = {
-          project: {
-            id: `local_${Date.now().toString(36)}`,
-            name: 'Study demo — Aurora launch',
-            createdAt: now,
-            updatedAt: now,
-          },
-        };
-      }
-      const source = { ...data.mindmap.sources[0], tree: data.mindmap.root };
-      const temp = { ...created.project, sources: [source], activeSourceIds: [source.id] };
-      const built = buildProjectMap(temp);
-      const project = { ...temp, ...built, hiddenNodeIds: [], view: 'canvas' };
-      let saved;
+
+    const now = new Date().toISOString();
+    const base = {
+      id: `local_${Date.now().toString(36)}`,
+      name: 'Study demo — Aurora launch',
+      createdAt: now,
+      updatedAt: now,
+    };
+    let created = { project: base };
+    if (!offline) {
       try {
-        saved = await api.saveProject(project);
+        created = await api.createProject(base.name);
       } catch {
         offline = true;
-        saved = { project };
       }
-      setProjects((current) => [...current, saved.project]);
-      setActiveId(saved.project.id);
-      refreshList();
+    }
+
+    const source = { ...data.mindmap.sources[0], tree: data.mindmap.root };
+    const temp = { ...created.project, sources: [source], activeSourceIds: [source.id] };
+    const built = buildProjectMap(temp);
+    const project = { ...temp, ...built, hiddenNodeIds: [], view: 'canvas' };
+
+    if (offline) {
+      try { await saveProjectLocal(project); } catch { /* storage may be unavailable */ }
+    } else {
+      try {
+        const saved = await api.saveProject(project);
+        project.id = saved.project.id;
+      } catch {
+        offline = true;
+        try { await saveProjectLocal(project); } catch { /* ignore */ }
+      }
+    }
+
+    setProjects((current) => [...current, project]);
+    setActiveId(project.id);
+    refreshList();
     notify(
       offline
-        ? 'Demo opened locally — the server is unavailable.'
+        ? 'Demo saved on this device. Export it to move it elsewhere.'
         : 'Demo project created in a new tab.',
       offline ? 'warning' : 'success',
     );
@@ -991,6 +1128,8 @@ export default function App() {
           </div>
         </div>
 
+        {localMode && <span className="local-badge" title="Saved only on this device">LOCAL</span>}
+
         <div className="header-actions">
           <button type="button" className="header-button" onClick={() => { refreshList(); setProjectsOpen(true); }}>Projects</button>
           <button type="button" className="header-button" onClick={() => setGlobalOpen(true)}>Global graph</button>
@@ -1016,6 +1155,7 @@ export default function App() {
                 <button type="button" onClick={exportPngFile}><strong>Map image</strong><small>.png — high-resolution map picture</small></button>
                 <button type="button" onClick={exportPdfFile}><strong>Map PDF</strong><small>.pdf — printable map</small></button>
                 <button type="button" onClick={exportTextBundle}><strong>Notes bundle</strong><small>.zip — Markdown outline, Logseq pages, Notion table</small></button>
+                <button type="button" onClick={exportProjectBundle}><strong>Project bundle</strong><small>.zip — map plus original documents</small></button>
               </div>
             )}
           </div>
@@ -1073,6 +1213,7 @@ export default function App() {
               onGenerate={generate}
               onDeleteProject={() => deleteProject(activeProject.id)}
               generating={generating || busy}
+              offline={localMode}
             />
           ) : (
             <>
@@ -1132,6 +1273,7 @@ export default function App() {
             sourceRef={readerNode.source}
             onClose={() => setReaderNodeId(null)}
             onAddCard={addCardFromSelection}
+            offline={localMode}
           />
         )}
 
@@ -1142,6 +1284,7 @@ export default function App() {
           onClose={() => setSelectedId(null)}
           onFindVideos={(node) => setVideoNodeId(node.id)}
           onOpenSource={(node) => setReaderNodeId(node.id)}
+          onDownloadFile={downloadSourceFile}
           hidden={hidden}
           hiddenNodes={hiddenNodes}
           onRestore={restoreNode}
@@ -1190,10 +1333,15 @@ export default function App() {
       />
 
       <input ref={fileInputRef} type="file" accept=".txt,.md,.markdown,.text,.doc,.docx,.pdf" multiple hidden onChange={handleFiles} />
-      <input ref={importRef} type="file" accept=".mindmap,.json" hidden onChange={handleImport} />
+      <input ref={importRef} type="file" accept=".mindmap,.json,.zip" hidden onChange={handleImport} />
 
       {videoNode && (
-        <VideoPanel node={videoNode} onClose={() => setVideoNodeId(null)} onSaveNote={saveNodeNote} />
+        <VideoPanel
+          node={videoNode}
+          onClose={() => setVideoNodeId(null)}
+          onSaveNote={saveNodeNote}
+          offline={localMode}
+        />
       )}
 
       {toast && <div className={`toast toast-${toast.type}`}>{toast.message}</div>}

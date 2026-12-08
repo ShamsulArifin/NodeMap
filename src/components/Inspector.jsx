@@ -1,5 +1,4 @@
 import React from 'react';
-import { api } from '../lib/api';
 
 function renderExcerpt(text, quote) {
   if (!text) return <span className="muted">No excerpt available.</span>;
@@ -30,6 +29,7 @@ export default function Inspector({
   onClose,
   onFindVideos,
   onOpenSource,
+  onDownloadFile,
   hidden,
   hiddenNodes,
   onRestore,
@@ -167,7 +167,7 @@ export default function Inspector({
           className="secondary-button"
           disabled={!hasFile}
           title={hasFile ? 'Download the original file' : 'Original file is not available for this project'}
-          onClick={() => hasFile && window.open(api.sourceFileUrl(source.id), '_blank', 'noopener')}
+          onClick={() => hasFile && onDownloadFile(source)}
         >
           Download file
         </button>

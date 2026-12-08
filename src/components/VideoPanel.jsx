@@ -5,7 +5,13 @@ function safeVideoId(value) {
   return /^[A-Za-z0-9_-]{11}$/.test(String(value || '')) ? String(value) : null;
 }
 
-export default function VideoPanel({ node, onClose, onSaveNote }) {
+function extractVideoId(value) {
+  const text = String(value || '').trim();
+  const match = text.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return safeVideoId(match ? match[1] : text);
+}
+
+export default function VideoPanel({ node, onClose, onSaveNote, offline }) {
   const initialQuery = `${node.label || 'Concept'} explained`.trim().slice(0, 140);
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState([]);
@@ -14,6 +20,7 @@ export default function VideoPanel({ node, onClose, onSaveNote }) {
   const [selected, setSelected] = useState(null);
   const [focusMode, setFocusMode] = useState(false);
   const [source, setSource] = useState(null);
+  const [pasteId, setPasteId] = useState('');
 
   const runSearch = useCallback(async (text) => {
     const clean = String(text || '').trim();
@@ -35,6 +42,11 @@ export default function VideoPanel({ node, onClose, onSaveNote }) {
   }, []);
 
   useEffect(() => {
+    if (offline) {
+      setLoading(false);
+      setError('Video search needs a backend. Paste a YouTube link below to watch it here.');
+      return;
+    }
     runSearch(initialQuery);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -61,25 +73,60 @@ export default function VideoPanel({ node, onClose, onSaveNote }) {
           <button type="button" className="icon-button" title="Close" onClick={onClose}>×</button>
         </header>
 
-        <form
-          className="video-search"
-          onSubmit={(event) => { event.preventDefault(); runSearch(query); }}
-        >
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search YouTube for a topic…"
-          />
-          <button type="submit" className="primary-button" disabled={loading}>{loading ? 'Searching…' : 'Search'}</button>
-          <button
-            type="button"
-            className={`secondary-button ${focusMode ? 'focus-active' : ''}`}
-            onClick={() => setFocusMode((value) => !value)}
-            title="Hide the results list and focus on the video"
+        {offline ? (
+          <form
+            className="video-search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const id = extractVideoId(pasteId);
+              if (id) setSelected({ videoId: id, title: 'Pasted video' });
+              else setError('Enter a valid YouTube link or 11-character video ID.');
+            }}
           >
-            {focusMode ? 'Exit focus' : 'Focus mode'}
-          </button>
-        </form>
+            <input
+              value={pasteId}
+              onChange={(event) => setPasteId(event.target.value)}
+              placeholder="Paste a YouTube link or video ID…"
+            />
+            <button type="submit" className="primary-button">Play here</button>
+            <a
+              className="secondary-button video-search-link"
+              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Search on YouTube ↗
+            </a>
+            <button
+              type="button"
+              className={`secondary-button ${focusMode ? 'focus-active' : ''}`}
+              onClick={() => setFocusMode((value) => !value)}
+              title="Hide the results list and focus on the video"
+            >
+              {focusMode ? 'Exit focus' : 'Focus mode'}
+            </button>
+          </form>
+        ) : (
+          <form
+            className="video-search"
+            onSubmit={(event) => { event.preventDefault(); runSearch(query); }}
+          >
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search YouTube for a topic…"
+            />
+            <button type="submit" className="primary-button" disabled={loading}>{loading ? 'Searching…' : 'Search'}</button>
+            <button
+              type="button"
+              className={`secondary-button ${focusMode ? 'focus-active' : ''}`}
+              onClick={() => setFocusMode((value) => !value)}
+              title="Hide the results list and focus on the video"
+            >
+              {focusMode ? 'Exit focus' : 'Focus mode'}
+            </button>
+          </form>
+        )}
 
         {error && <div className="video-error">{error}</div>}
 

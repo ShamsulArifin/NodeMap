@@ -62,9 +62,22 @@ Vercel serves only the static React build. It cannot run the Express API, so `/a
    ```
 3. Redeploy. The frontend calls `<VITE_API_URL>/api/...`, and the backend has CORS enabled.
 
-Without `VITE_API_URL`, project creation and the demo fall back to a **local-only mode** with a warning, but document parsing, saved projects, source links and video search require the backend. The desktop app includes the backend and needs no separate deployment.
+Without `VITE_API_URL`, the site runs in **browser-only local mode** (it is selected automatically on non-localhost hosts). A `LOCAL` badge appears in the header. Everything is stored in your browser's IndexedDB, and you move projects between devices with **Export → Project bundle** and **Import**. See the section below. The desktop app includes the backend and needs no separate deployment.
 
 `vercel.json` sets `no-store` on `index.html`, `sw.js` and the manifest, and the service worker is network-first, so a redeploy should not serve stale HTML pointing at removed JS files. If an older cached version still shows a blank page, hard-refresh once (`Ctrl+Shift+R`) or clear the site's cached data.
+
+## Browser-only local mode
+
+When no API is configured, NodeMap runs entirely in the browser:
+
+- **Documents** are parsed locally: `.txt`, `.md`, `.markdown`, `.text`, `.docx` (Mammoth browser build) and `.pdf` (PDF.js). Legacy `.doc` still needs the desktop app or server.
+- **Projects and original files** are saved in IndexedDB (`nodemap-local`) and reopen on the same device/browser.
+- **Export → Project bundle** downloads a `.zip` containing the `.mindmap` project plus the original documents. **Import** restores that bundle on another device.
+- **Source reading, split view, text-selection cards, canvas, graph, tags, filters, history, shortcuts and exports** all work locally.
+- **YouTube search** requires a server because of browser CORS restrictions. In local mode, **Find videos** lets you paste a YouTube link or video ID to play it inside the app, with a link to search on YouTube externally.
+- **AI structuring** is unavailable in local mode; documents are structured offline.
+
+Set `VITE_LOCAL_MODE=true` when building if you want to force this mode even on localhost.
 
 ## Configuration
 
@@ -147,7 +160,7 @@ src/
   lib/
     mindmap.js            combined/global maps, hidden nodes, filters
     exports.js            PNG/PDF/outline/Logseq/Notion output
-    obsidian.js, layout.js, api.js
+    obsidian.js, layout.js, api.js, browserParse.js, localStore.js
 server/
   index.js, extractors.js, mindmap.js, youtube.js
 public/
